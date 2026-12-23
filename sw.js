@@ -2,7 +2,7 @@
 // Spielseite: online immer frisch. Übrige Dateien: sofort aus dem Speicher, Aktualisierung im Hintergrund.
 // Bei Änderungen an der Spielversion VERSION hochzählen.
 // Nur Caches mit Präfix ohweh- anfassen: Die alte Adresse /Ohno/ liegt auf derselben Domain und teilt sich den Speicher.
-const VERSION = 'ohweh-v37';
+const VERSION = 'ohweh-v38';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png'];
 
