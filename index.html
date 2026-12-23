@@ -296,7 +296,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 const COLS=['r','y','g','b'];
 // [Schlüssel, Standard, Beispielfarbe]
 const KSPEC=[['skip',true,'r'],['rev',true,'g'],['d2',true,'b'],['wild',true,'w'],['d4',true,'w'],['swap',true,'y'],['mix',true,'w'],['rot',false,'r'],['all',false,'g']];
-const KRULES=[['stack',true],['playDrawn',true],['call',true]];
+const KRULES=[['stack',true],['playDrawn',true],['playTake',false],['noBlack',false],['call',true]];
 const KSND=[['speech',true],['sBuzz',true],['vib',true],['sLaugh',true],['aPlay',true],['aDraw',true],['aCall',true],['aTurn',true]];
 const VO=['0','1','2','3','4','5','6','7','8','9','skip','rev','d2','swap','rot','all','wild','mix','d4'];
 const LANGS=[['de','Deutsch'],['en','English'],['es','Español'],['fr','Français']];
@@ -311,7 +311,7 @@ de:{
  col:{r:'Rot',y:'Gelb',g:'Grün',b:'Blau'},
  lab:{skip:'Aussetzen',rev:'Richtungswechsel',d2:'+2',d4:'+4',wild:'Farbwahl',swap:'Tausch',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe abwerfen'},
  spec:{skip:['Aussetzen','Der Nächste wird übersprungen'],rev:['Richtungswechsel','Die Spielrichtung dreht sich um'],d2:['+2','Der Nächste zieht 2 Karten'],wild:['Farbwahl','Joker, du bestimmst die Farbe'],d4:['+4 Farbwahl','Joker, der Nächste zieht 4'],swap:['Karten tauschen','Tausche deine Hand mit einem Mitspieler'],mix:['Alle mischen','Alle Handkarten werden eingesammelt und neu verteilt'],rot:['Hände weitergeben','Jeder reicht seine Hand in Spielrichtung weiter'],all:['Farbe abwerfen','Lege zusätzlich alle Karten dieser Farbe ab']},
- rules:{stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
+ rules:{playTake:['Nach Strafkarten legen','Nach +2 oder +4 nimmst du die Karten auf und darfst trotzdem noch eine passende Karte legen. Aus: Damit ist dein Zug vorbei.'],noBlack:['Kein Schwarz auf Schwarz','Farbwahl, +4 und andere schwarze Karten dürfen nicht auf eine schwarze Karte – das gilt auch fürs Stapeln von +4.'],stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
  iTick:['iPhone-Tick (Test)','Kurzer Tick beim Antippen der Spielknöpfe. Experimentell – bei Problemen ausschalten'],
  snd:{speech:['Sprachausgabe','Hauptschalter: aus = keine Ansagen und keine Sprüche, egal was unten eingestellt ist'],sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (nicht auf dem iPhone)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
  tones:{off:'Keine Sprüche',fun:'Witzig',normal:'Normal',adult:'Erwachsen (mit Flüchen)',mix:'Alles gemischt'},
@@ -346,7 +346,7 @@ de:{
  tooLate:'Zu spät – das Fenster ist zu.',already:'Schon gerufen.',nothing:'Gerade gibt es nichts zu rufen.',
  startMsg:(c,n)=>`Startkarte: ${c}. ${n} beginnt.`,plays:(n,c)=>`${n} legt ${c}.`,playsV:(n,c)=>[`${n} legt ${c}.`,`${n} spielt ${c}.`,`${c}, von ${n}.`,`Und ${n} legt ${c}.`],allExtra:k=>` und ${k} weitere`,
  skipped:n=>`${n} setzt aus.`,reversed:'Richtung gewechselt.',swapped:n=>`Tauscht die Hand mit ${n}.`,rotated:'Alle Hände wandern weiter.',mixed:'Alle Karten neu verteilt.',newColor:c=>`Neue Farbe: ${c}.`,
- pendStack:(n,k)=>`${n}: +${k} kontern oder aufnehmen.`,pendMust:(n,k)=>`${n} muss ${k} Karten aufnehmen.`,drawsOne:n=>`${n} zieht eine Karte.`,drewMsg:n=>`${n} hat eine Karte gezogen.`,takes:(n,k)=>`${n} nimmt ${k} Karten auf.`,
+ takeMay:k=>`${k} Strafkarten aufgenommen – du darfst noch eine passende Karte legen.`,takeNone:k=>`${k} Strafkarten aufgenommen – keine passt.`,pendStack:(n,k)=>`${n}: +${k} kontern oder aufnehmen.`,pendMust:(n,k)=>`${n} muss ${k} Karten aufnehmen.`,drawsOne:n=>`${n} zieht eine Karte.`,drewMsg:n=>`${n} hat eine Karte gezogen.`,takes:(n,k)=>`${n} nimmt ${k} Karten auf.`,
  penDraw:(n,k)=>`${n} zieht ${k} ${pl(k,'Strafkarte','Strafkarten')}.`,penThen:' Jetzt normal weiterspielen.',
  turnV:n=>[`${n} ist dran.`,`${n}, du bist dran.`,`Weiter mit ${n}.`,`Jetzt ${n}.`],
  callMsg:n=>` ${n} ruft „Oh! Letzte Karte!“`,callV:n=>[`Oh! ${n} hat die letzte Karte!`,`Oh! Achtung, letzte Karte bei ${n}!`,`Oh! Nur noch eine Karte für ${n}!`],
@@ -360,7 +360,7 @@ en:{
  col:{r:'Red',y:'Yellow',g:'Green',b:'Blue'},
  lab:{skip:'Skip',rev:'Reverse',d2:'+2',d4:'Wild +4',wild:'Wild',swap:'Swap',mix:'Shuffle all',rot:'Pass hands',all:'Colour dump'},
  spec:{skip:['Skip','The next player is skipped'],rev:['Reverse','Play direction flips'],d2:['+2','Next player draws 2'],wild:['Wild','Joker – you pick the colour'],d4:['Wild +4','Joker – next player draws 4'],swap:['Swap hands','Swap your hand with another player'],mix:['Shuffle all','All hands are collected and dealt again'],rot:['Pass hands','Everyone passes their hand on'],all:['Colour dump','Also discard all your cards of that colour']},
- rules:{stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
+ rules:{playTake:['Play after penalty cards','After a +2 or +4 you take the cards and may still play a fitting card. Off: your turn ends there.'],noBlack:['No black on black','Wild, +4 and other black cards may not go on a black card – this also applies to stacking +4.'],stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
  iTick:['iPhone tap tick (beta)','Short tick when tapping game buttons. Experimental – switch off if anything misbehaves'],
  snd:{speech:['Voice output','Master switch: off = no announcements and no banter, whatever is set below'],sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (not on iPhone)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
  tones:{off:'No banter',fun:'Funny',normal:'Normal',adult:'Adult (swearing)',mix:'All mixed'},
@@ -395,7 +395,7 @@ en:{
  tooLate:'Too late – the window is closed.',already:'Already called.',nothing:'Nothing to call right now.',
  startMsg:(c,n)=>`Starting card: ${c}. ${n} begins.`,plays:(n,c)=>`${n} plays ${c}.`,playsV:(n,c)=>[`${n} plays ${c}.`,`${n} lays down ${c}.`,`${c}, from ${n}.`,`And ${n} plays ${c}.`],allExtra:k=>` and ${k} more`,
  skipped:n=>`${n} is skipped.`,reversed:'Direction reversed.',swapped:n=>`Swaps hands with ${n}.`,rotated:'All hands move on.',mixed:'All cards dealt again.',newColor:c=>`New colour: ${c}.`,
- pendStack:(n,k)=>`${n}: counter the +${k} or take it.`,pendMust:(n,k)=>`${n} must take ${k} cards.`,drawsOne:n=>`${n} draws a card.`,drewMsg:n=>`${n} drew a card.`,takes:(n,k)=>`${n} takes ${k} cards.`,
+ takeMay:k=>`Took ${k} penalty cards – you may still play a fitting card.`,takeNone:k=>`Took ${k} penalty cards – none fits.`,pendStack:(n,k)=>`${n}: counter the +${k} or take it.`,pendMust:(n,k)=>`${n} must take ${k} cards.`,drawsOne:n=>`${n} draws a card.`,drewMsg:n=>`${n} drew a card.`,takes:(n,k)=>`${n} takes ${k} cards.`,
  penDraw:(n,k)=>`${n} draws ${k} penalty ${pl(k,'card','cards')}.`,penThen:' Now play on as usual.',
  turnV:n=>[`${n}'s turn.`,`${n}, you're up.`,`Over to ${n}.`,`Now ${n}.`],
  callMsg:n=>` ${n} calls “Oh! Last card!”`,callV:n=>[`Oh! ${n} is on the last card!`,`Oh! Watch out, ${n} has one card left!`,`Oh! Just one card left for ${n}!`],
@@ -409,7 +409,7 @@ es:{
  col:{r:'Rojo',y:'Amarillo',g:'Verde',b:'Azul'},
  lab:{skip:'Salto',rev:'Cambio de sentido',d2:'+2',d4:'Comodín +4',wild:'Comodín',swap:'Cambio',mix:'Mezclar todo',rot:'Pasar manos',all:'Descarte'},
  spec:{skip:['Salto','El siguiente pierde el turno'],rev:['Cambio de sentido','Se invierte el sentido del juego'],d2:['+2','El siguiente roba 2'],wild:['Comodín','Tú eliges el color'],d4:['Comodín +4','El siguiente roba 4'],swap:['Cambiar mano','Cambia tu mano con otro jugador'],mix:['Mezclar todo','Se recogen todas las manos y se reparten de nuevo'],rot:['Pasar manos','Todos pasan su mano al siguiente'],all:['Descarte de color','Descarta además todas tus cartas de ese color']},
- rules:{stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
+ rules:{playTake:['Jugar tras el castigo','Tras un +2 o +4 robas las cartas y aún puedes jugar una carta que valga. Apagado: ahí termina tu turno.'],noBlack:['Nada de negro sobre negro','Comodín, +4 y otras cartas negras no se pueden jugar sobre una carta negra; también al acumular +4.'],stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
  iTick:['Toque iPhone (beta)','Toque breve al pulsar los botones del juego. Experimental: desactívalo si algo falla'],
  snd:{speech:['Voz','Interruptor general: apagado = ni anuncios ni comentarios, se ajuste lo que se ajuste abajo'],sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (no en iPhone)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
  tones:{off:'Sin comentarios',fun:'Divertidos',normal:'Normales',adult:'Adultos (con tacos)',mix:'Todo mezclado'},
@@ -444,7 +444,7 @@ es:{
  tooLate:'Demasiado tarde: la ventana está cerrada.',already:'Ya avisado.',nothing:'Ahora no hay nada que avisar.',
  startMsg:(c,n)=>`Carta inicial: ${c}. Empieza ${n}.`,plays:(n,c)=>`${n} juega ${c}.`,playsV:(n,c)=>[`${n} juega ${c}.`,`${n} echa ${c}.`,`${c}, de ${n}.`,`Y ${n} juega ${c}.`],allExtra:k=>` y ${k} más`,
  skipped:n=>`${n} pierde el turno.`,reversed:'Cambio de sentido.',swapped:n=>`Cambia la mano con ${n}.`,rotated:'Todas las manos pasan al siguiente.',mixed:'Todas las cartas se reparten de nuevo.',newColor:c=>`Nuevo color: ${c}.`,
- pendStack:(n,k)=>`${n}: contraataca el +${k} o roba.`,pendMust:(n,k)=>`${n} tiene que robar ${k} cartas.`,drawsOne:n=>`${n} roba una carta.`,drewMsg:n=>`${n} ha robado una carta.`,takes:(n,k)=>`${n} roba ${k} cartas.`,
+ takeMay:k=>`Has robado ${k} cartas de castigo: aún puedes jugar una que valga.`,takeNone:k=>`Has robado ${k} cartas de castigo: ninguna vale.`,pendStack:(n,k)=>`${n}: contraataca el +${k} o roba.`,pendMust:(n,k)=>`${n} tiene que robar ${k} cartas.`,drawsOne:n=>`${n} roba una carta.`,drewMsg:n=>`${n} ha robado una carta.`,takes:(n,k)=>`${n} roba ${k} cartas.`,
  penDraw:(n,k)=>`${n} roba ${k} ${pl(k,'carta','cartas')} de castigo.`,penThen:' Ahora sigue jugando normal.',
  turnV:n=>[`Le toca a ${n}.`,`${n}, te toca.`,`Sigue ${n}.`,`Ahora ${n}.`],
  callMsg:n=>` ${n} avisa: «¡Oh! ¡Última carta!»`,callV:n=>[`¡Oh! ¡A ${n} le queda la última carta!`,`¡Oh! ¡Cuidado, ${n} tiene una sola carta!`,`¡Oh! ¡Solo una carta para ${n}!`],
@@ -458,7 +458,7 @@ fr:{
  col:{r:'Rouge',y:'Jaune',g:'Vert',b:'Bleu'},
  lab:{skip:'Passe',rev:'Inversion',d2:'+2',d4:'Joker +4',wild:'Joker',swap:'Échange',mix:'Tout mélanger',rot:'Passer les mains',all:'Défausse'},
  spec:{skip:['Passe','Le joueur suivant passe son tour'],rev:['Inversion','Le sens du jeu s’inverse'],d2:['+2','Le suivant pioche 2'],wild:['Joker','Tu choisis la couleur'],d4:['Joker +4','Le suivant pioche 4'],swap:['Échange','Échange ta main avec un autre joueur'],mix:['Tout mélanger','Toutes les mains sont ramassées et redistribuées'],rot:['Passer les mains','Chacun passe sa main au suivant'],all:['Défausse couleur','Défausse aussi toutes tes cartes de cette couleur']},
- rules:{stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
+ rules:{playTake:['Poser après la pénalité','Après un +2 ou +4, tu ramasses les cartes et peux encore poser une carte qui passe. Désactivé : ton tour s’arrête là.'],noBlack:['Pas de noir sur noir','Joker, +4 et autres cartes noires ne se posent pas sur une carte noire – cela vaut aussi pour cumuler les +4.'],stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
  iTick:['Retour iPhone (bêta)','Petit retour en touchant les boutons du jeu. Expérimental – à désactiver en cas de souci'],
  snd:{speech:['Voix','Interrupteur général : désactivé = ni annonces ni commentaires, quels que soient les réglages ci-dessous'],sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (pas sur iPhone)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
  tones:{off:'Sans commentaires',fun:'Drôles',normal:'Normaux',adult:'Adultes (avec jurons)',mix:'Tout mélangé'},
@@ -493,7 +493,7 @@ fr:{
  tooLate:'Trop tard – la fenêtre est fermée.',already:'Déjà annoncé.',nothing:'Rien à annoncer pour l’instant.',
  startMsg:(c,n)=>`Carte de départ : ${c}. ${n} commence.`,plays:(n,c)=>`${n} pose ${c}.`,playsV:(n,c)=>[`${n} pose ${c}.`,`${n} joue ${c}.`,`${c}, de la part de ${n}.`,`Et ${n} pose ${c}.`],allExtra:k=>` et ${k} de plus`,
  skipped:n=>`${n} passe son tour.`,reversed:'Changement de sens.',swapped:n=>`Échange sa main avec ${n}.`,rotated:'Toutes les mains passent au suivant.',mixed:'Toutes les cartes sont redistribuées.',newColor:c=>`Nouvelle couleur : ${c}.`,
- pendStack:(n,k)=>`${n} : contre le +${k} ou ramasse.`,pendMust:(n,k)=>`${n} doit ramasser ${k} cartes.`,drawsOne:n=>`${n} pioche une carte.`,drewMsg:n=>`${n} a pioché une carte.`,takes:(n,k)=>`${n} ramasse ${k} cartes.`,
+ takeMay:k=>`${k} cartes de pénalité ramassées – tu peux encore poser une carte qui passe.`,takeNone:k=>`${k} cartes de pénalité ramassées – aucune ne passe.`,pendStack:(n,k)=>`${n} : contre le +${k} ou ramasse.`,pendMust:(n,k)=>`${n} doit ramasser ${k} cartes.`,drawsOne:n=>`${n} pioche une carte.`,drewMsg:n=>`${n} a pioché une carte.`,takes:(n,k)=>`${n} ramasse ${k} cartes.`,
  penDraw:(n,k)=>`${n} pioche ${k} ${pl(k,'carte','cartes')} de pénalité.`,penThen:' Maintenant, joue normalement.',
  turnV:n=>[`À ${n} de jouer.`,`${n}, c’est à toi.`,`On passe à ${n}.`,`Maintenant ${n}.`],
  callMsg:n=>` ${n} annonce « Oh ! Dernière carte ! »`,callV:n=>[`Oh ! ${n} a sa dernière carte !`,`Oh ! Attention, plus qu’une carte pour ${n} !`,`Oh ! Une seule carte pour ${n} !`],
@@ -794,8 +794,9 @@ function drawN(i,k){const p=S.players[i];const got=[];
 function canPlay(c){const tc=top();
  if(S.took)return false;
  if(S.pen&&S.pen[S.cur]>0)return false;
+ if(S.cfg.noBlack&&c.c==='w'&&tc.c==='w')return false;
  if(S.pend>0){if(!S.cfg.stack)return false;return tc.v==='d2'?(c.v==='d2'||c.v==='d4'):c.v==='d4'}
- if(S.drew!=null&&!S.cfg.playDrawn)return false;
+ if(S.drew!=null&&!S.cfg.playDrawn&&!S.afterTake)return false;
  return c.c==='w'||c.c===S.color||c.v===tc.v}
 
 /* ===== Sprüche ===== */
@@ -845,8 +846,13 @@ function doDraw(){if(S.drew!=null||S.pend||S.took)return;const g=drawN(S.cur,1);
  S.drew=null;const ok=S.cfg.playDrawn&&canPlay(g[0]);const any=S.cfg.playDrawn&&me().h.some(canPlay);
  note('aDraw',t('drawsOne',me().n));S.drew=any?g[0].id:-1;S.dfit=ok;S.dn=cname(g[0]);S.sel=ok?g[0].id:null;render();
  const el=document.querySelector(`#hand [data-id="${g[0].id}"]`);if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
-function pass(){S.msg=t('drewMsg',me().n);endTurn(nx(S.cur))}
+function pass(){if(!S.afterTake)S.msg=t('drewMsg',me().n);endTurn(nx(S.cur))}
 function take(){const p=me(),k=S.pend;const g=drawN(S.cur,k);S.pend=0;S.msg=t('takes',p.n,k);note('aDraw',S.msg);vib([70,50,70]);
+ if(S.cfg.playTake){
+  if(p.bot){const o=p.h.filter(canPlay);if(o.length){botPlay(botBest(o));return}endTurn(nx(S.cur));return}
+  const any=p.h.some(canPlay);S.afterTake=k;S.drew=any?(g[0]?g[0].id:1):-1;S.dfit=false;S.dn='';S.newIds=g.map(c=>c.id);S.phase='play';S.ready=true;S.sel=null;
+  if(!S.multi)S.holder=S.cur;flyIn();render();
+  const el=g[0]&&document.querySelector(`#hand [data-id="${g[0].id}"]`);if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return}
  if(p.bot){endTurn(nx(S.cur));return}
  // Menschen sehen die neuen Karten (grün markiert) und beenden den Zug selbst
  S.took=true;S.newIds=g.map(c=>c.id);S.phase='play';S.ready=true;S.sel=null;if(!S.multi)S.holder=S.cur;flyIn();
@@ -865,7 +871,7 @@ function endTurn(i){
  if(S.cfg.call&&S.players[prev].h.length===1)S.chk={p:prev};
  // Gesammelte Ansagen dieses Zugs vorlesen, je nach Einstellung
  const say=(S.say||[]).filter(x=>x[0]==='ban'||S.cfg[x[0]]).map(x=>x[1]);if(S.cfg.aTurn)say.push(pick(t('turnV',S.players[i].n)));S.say=[];if(say.length)speak(say.join(' '));
- S.sel=null;S.drew=null;S.dn='';S.modal=null;S.took=false;S.tookKind=null;S.tookNext=null;S.newIds=[];
+ S.sel=null;S.drew=null;S.dn='';S.modal=null;S.took=false;S.tookKind=null;S.tookNext=null;S.newIds=[];S.afterTake=0;
  if(S.players[prev].h.length===0){finish(prev,i);return}
  // Bots rufen selbst – meistens jedenfalls
  if(S.chk&&S.players[S.chk.p].bot){const q=S.players[S.chk.p],qi=S.chk.p;S.chk=null;
@@ -901,7 +907,7 @@ function finish(p,i){clearInterval(T);clearTimeout(BT);vib([100,60,100,60,300]);
  S.msg=t('finishMsg',n,k)+tail+(b?' '+b:'');
  if(S.cfg.aCall||b)speak((S.cfg.aCall?pick(k===1?t('winV',n):t('placeV',n,k))+tail+' ':'')+b,'hype');
  render()}
-function cont(){const P=S.players;S.cur=S.next;S.chk=null;S.called=false;S.sel=null;S.drew=null;S.dn='';S.modal=null;S.winner=null;
+function cont(){const P=S.players;S.cur=S.next;S.chk=null;S.called=false;S.sel=null;S.drew=null;S.dn='';S.afterTake=0;S.modal=null;S.winner=null;
  S.msg=t('contMsg',S.place.length+1,P[S.cur].n);
  if(P[S.cur].bot){S.phase='bot';scheduleBot()}else if(S.multi){S.phase='play';S.ready=true}else{S.phase='handover';startCD()}render()}
 
@@ -935,7 +941,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v40';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v41';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -1146,7 +1152,8 @@ function rPlay(){const P=S.players,p=me();
  const fits=p.h.filter(canPlay).length;
  const botv=S.phase==='bot';const choosing=!botv&&S.modal&&S.modal.t==='color';
  let info=choosing?esc(t('chooseColor')):esc(S.msg);
- if(S.drew!=null)info=esc(S.dn?(S.dfit?t('drewFits',S.dn):S.drew>0?t('drewOther',S.dn):t('drewNo',S.dn)):t('deckEmpty'));
+ if(S.afterTake&&S.drew!=null)info=esc(S.drew>0?t('takeMay',S.afterTake):t('takeNone',S.afterTake));
+ else if(S.drew!=null)info=esc(S.dn?(S.dfit?t('drewFits',S.dn):S.drew>0?t('drewOther',S.dn):t('drewNo',S.dn)):t('deckEmpty'));
  if(S.took)info=esc(S.tookKind==='hand'?t('newHand',p.h.length):t('tookNew',(S.newIds||[]).length));
  const owe=(S.pen&&S.pen[S.cur])||0;
  const pend=owe?`<div class="pend">${esc(t('owe',owe))}</div>`:S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:'';
