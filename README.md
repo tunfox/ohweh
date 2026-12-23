@@ -35,4 +35,4 @@ Teilen und Bearbeiten erlaubt, auch kommerziell, wenn „tunfox“ genannt, die 
 
 Namensnennung bitte so: **„OhWeh von tunfox, CC BY 4.0“** mit Link zur Lizenz.
 
-Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License 1.1, geladen über Google Fonts) sowie die Bibliotheken PeerJS und qrcode-generator (MIT-Lizenz, nur im Mehrgeräte-Modus aus dem Netz geladen).
+Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License 1.1, geladen über Google Fonts) sowie die Bibliotheken qrcode-generator (© 2009 Kazuhiko Arase, MIT-Lizenz, im Spiel eingebettet, Lizenztext im Quelltext) und PeerJS (MIT-Lizenz, nur im Mehrgeräte-Modus aus dem Netz geladen).
