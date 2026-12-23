@@ -191,6 +191,8 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .lic .diag{font-size:11px;opacity:.6}
 .lic{margin-top:26px;text-align:center;color:var(--mut);font-size:14px}.lic p{margin:4px 0}.lic a{color:var(--acc)}
 .go{width:100%;margin-top:18px;min-height:58px;font-size:20px}
+/* Start-Knopf schwebt am unteren Rand mit, bis man unten angekommen ist (dann sitzt er an seinem Platz) */
+.setup>.btn.go{position:sticky;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));z-index:3;box-shadow:0 10px 28px #000b,0 2px 6px #0006}
 </style>
 
 <style>
@@ -933,7 +935,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v39';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v40';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
