@@ -8,7 +8,7 @@ Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein ge
 
 Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android installiert OhWeh direkt als App, auf dem iPhone zeigt der Knopf die drei Schritte in Safari. Danach startet das Spiel wie eine App – auch offline.
 
-**Weitergeben:** „Spiel teilen“ auf der Startseite, im Menü und nach jeder Runde zeigt einen QR-Code zum Abscannen. Er ist fest eingebaut und funktioniert deshalb auch offline. Der Knopf „AirDrop & mehr“ (iPhone) bzw. „Quick Share & mehr“ (Android) öffnet das Teilen-Menü des Handys.
+**Weitergeben:** „Spiel teilen“ auf der Startseite, im Menü und nach jeder Runde zeigt einen QR-Code zum Abscannen. Er ist fest eingebaut und funktioniert deshalb auch offline. „Link teilen“ öffnet das Teilen-Menü des Handys (AirDrop, Quick Share, Messenger).
 
 ## Mehrere Geräte
 
