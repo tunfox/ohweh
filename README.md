@@ -1,12 +1,14 @@
 # OhWeh
 
-*Früher „OHNO!“. Die Adresse bleibt gleich.*
+*Früher „OHNO!“ unter tunfox.github.io/Ohno – alte Links leiten hierher weiter.*
 
-Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein gegen Bots oder reihum, freie Plätze übernehmen Bots; Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
+Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein gegen Bots oder reihum, freie Plätze übernehmen Bots; Ansagen und Sprüche in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
 
-**Spielen:** https://tunfox.github.io/Ohno/
+**Spielen:** https://tunfox.github.io/ohweh/
 
 Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android installiert OhWeh direkt als App, auf dem iPhone zeigt der Knopf die drei Schritte in Safari. Danach startet das Spiel wie eine App – auch offline.
+
+**Weitergeben:** „Spiel teilen“ auf der Startseite, im Menü und nach jeder Runde zeigt einen QR-Code zum Abscannen. Er ist fest eingebaut und funktioniert deshalb auch offline.
 
 ## Mehrere Geräte
 
@@ -16,9 +18,9 @@ Die Verbindung läuft direkt zwischen den Geräten (WebRTC), vermittelt über de
 
 ## Anleitung und Vergleich
 
-Spielanleitung mit FAQ: [Deutsch](https://tunfox.github.io/Ohno/anleitung/) · [English](https://tunfox.github.io/Ohno/en/how-to-play/) · [Español](https://tunfox.github.io/Ohno/es/como-jugar/) · [Français](https://tunfox.github.io/Ohno/fr/regles/)
+Spielanleitung mit FAQ: [Deutsch](https://tunfox.github.io/ohweh/anleitung/) · [English](https://tunfox.github.io/ohweh/en/how-to-play/) · [Español](https://tunfox.github.io/ohweh/es/como-jugar/) · [Français](https://tunfox.github.io/ohweh/fr/regles/)
 
-Vergleich mit UNO!™-App und Four Colors: [Deutsch](https://tunfox.github.io/Ohno/vergleich/) · [English](https://tunfox.github.io/Ohno/en/comparison/) · [Español](https://tunfox.github.io/Ohno/es/comparativa/) · [Français](https://tunfox.github.io/Ohno/fr/comparatif/)
+Vergleich mit UNO!™-App und Four Colors: [Deutsch](https://tunfox.github.io/ohweh/vergleich/) · [English](https://tunfox.github.io/ohweh/en/comparison/) · [Español](https://tunfox.github.io/ohweh/es/comparativa/) · [Français](https://tunfox.github.io/ohweh/fr/comparatif/)
 
 Das Spiel startet in der Sprache des Browsers; `?lang=de|en|es|fr` wählt sie fest, `#ein-handy` bzw. `#mehrere` öffnet den passenden Reiter.
 
@@ -28,7 +30,9 @@ Die Seite zählt Aufrufe und Spielstarts anonym mit [GoatCounter](https://www.go
 
 ## Lizenz
 
-© 2026 tunfox – lizenziert unter [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de).
+© 2026 tunfox – lizenziert unter [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de), vollständiger Text in [LICENSE](LICENSE).
 Teilen und Bearbeiten erlaubt, auch kommerziell, wenn „tunfox“ genannt, die Lizenz verlinkt und auf Änderungen hingewiesen wird.
 
-Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License, geladen über Google Fonts).
+Namensnennung bitte so: **„OhWeh von tunfox, CC BY 4.0“** mit Link zur Lizenz.
+
+Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License 1.1, geladen über Google Fonts) sowie die Bibliotheken PeerJS und qrcode-generator (MIT-Lizenz, nur im Mehrgeräte-Modus aus dem Netz geladen).

@@ -14,15 +14,15 @@
 <title>OhWeh</title>
 <meta name="claude:search" content="OhWeh ist ein Ablegespiel für 1 bis 8 Leute an einem einzigen Handy (freie Plätze übernehmen Bots), im Stil von Mau-Mau und Crazy Eights, spielbar auf Deutsch, Englisch, Spanisch und Französisch. Vor dem Start schaltet man Sonderkarten wie Aussetzen, Richtungswechsel, +2, +4, Karten tauschen oder Alle mischen ein und aus. Nach jedem Zug wird der Bildschirm schwarz, ein Countdown läuft und ein Glockenspiel ruft den Nächsten; Ansagen mit witzigen, normalen oder derben Sprüchen begleiten das Spiel, Bots füllen freie Plätze. Zwei Kartendesigns: Bauhaus mit flachen geometrischen Motiven auf Papier und Jung mit kräftigen Farben, dicken Konturen und Stickern.">
 <meta name="description" content="Kostenloses Multiplayer-Kartenspiel mit nur einem Handy: offline spielbar, für Klein und Groß, 1–8 Spieler – allein gegen Bots oder reihum. Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen – für Warteschlangen und zwischendurch.">
-<link rel="canonical" href="https://tunfox.github.io/Ohno/">
+<link rel="canonical" href="https://tunfox.github.io/ohweh/">
 <!-- Vorschau beim Teilen (WhatsApp, Signal, Facebook, LinkedIn, X …) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhWeh">
 <meta property="og:locale" content="de_DE">
-<meta property="og:url" content="https://tunfox.github.io/Ohno/">
+<meta property="og:url" content="https://tunfox.github.io/ohweh/">
 <meta property="og:title" content="OhWeh – Ein Multiplayer-Kartenspiel mit nur einem Handy">
 <meta property="og:description" content="Kostenlos, offline spielbar, für Klein und Groß, 1–8 Spieler – allein gegen Bots oder reihum: Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen. Für Warteschlangen, Bahnfahrten und zwischendurch.">
-<meta property="og:image" content="https://tunfox.github.io/Ohno/og-image.jpg?v=5">
+<meta property="og:image" content="https://tunfox.github.io/ohweh/og-image.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OhWeh – Ein Multiplayer-Kartenspiel mit nur einem Handy">
 <meta name="twitter:description" content="Kostenlos, offline spielbar, für Klein und Groß. Für Warteschlangen und zwischendurch.">
-<meta name="twitter:image" content="https://tunfox.github.io/Ohno/og-image.jpg?v=5">
+<meta name="twitter:image" content="https://tunfox.github.io/ohweh/og-image.jpg?v=5">
 <meta name="twitter:image:alt" content="OhWeh – zwei Handys mit dem Kartenspiel, das Handy wird reihum weitergegeben.">
 <link rel="apple-touch-icon" href="icon/ohno-icon-180.png">
 <link rel="icon" type="image/png" href="icon/ohno-icon-192.png">
@@ -156,6 +156,9 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .tf .card{--w:58px;margin:0 -9px}.tf .card:nth-child(1){transform:rotate(-12deg) translateY(6px)}.tf .card:nth-child(2){z-index:1}.tf .card:nth-child(3){transform:rotate(12deg) translateY(6px)}
 .tf .lab,.tf .cn,.tf .sm{display:none}
 .inst{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px}
+.hbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px}
+.shm{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;min-height:44px}
+.shdlg{text-align:center}.shdlg .sub{margin:16px 0 6px}.shqr{width:min(220px,70vw);margin:6px auto 12px;padding:10px}.shqr svg{width:100%;height:auto;display:block}
 .steps{padding-left:22px;margin:8px 0;display:grid;gap:6px}.glink{color:var(--acc);font-weight:600;word-break:break-all}
 .hand .card.nw{outline:4px solid #7be0a4;outline-offset:3px}
 .hand .card.fly{animation:flyin .6s cubic-bezier(.2,.8,.2,1) both}
@@ -315,6 +318,7 @@ de:{
  stats:'Anonyme Zählung von Aufrufen und Spielstarts mit GoatCounter – ohne IP-Adressen oder andere persönliche Daten.',
  howto:'Spielanleitung & FAQ',compare:'Vergleich',
  licSub:'Teilen und Verändern erlaubt, auch kommerziell – mit Nennung von „tunfox“ und der Lizenz. Schriften: Jost, Outfit, Bowlby One (SIL Open Font License).',
+ share:'Spiel teilen',shareT:'OhWeh teilen',shareP:'Mit der Handykamera scannen – das Spiel öffnet sich sofort im Browser. Kostenlos, ohne App und ohne Anmeldung.',shareSend:'Link senden',shareCopy:'Link kopieren',shareDone:'Kopiert ✓',shareText:'OhWeh – das Kartenspiel für ein Handy. Einfach im Browser öffnen:',
  install:'Auf den Home-Bildschirm',instTitle:'OhWeh als App speichern',instFrame:'Aus dem Claude-Fenster heraus geht das nicht. Öffne das Spiel direkt im Browser:',instIOS:['In Safari unten auf Teilen tippen (Quadrat mit Pfeil)','„Zum Home-Bildschirm“ wählen','Oben rechts „Hinzufügen“ tippen'],instOther:'Im Browsermenü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instOffline:'Danach startet OhWeh wie eine App – auch ohne Internet.',
  multiH:'Mehrere Geräte',multiSub:'Ein Gerät ist der Tisch (z. B. iPad mit Hotspot), alle anderen spielen mit ihrem Handy – iPhone und Android gemischt. Bis zu 8 Spieler, auch mehrere pro Handy.',multiFrame:'Im Claude-Fenster nicht möglich – öffne das Spiel direkt:',openTable:'Tisch eröffnen',joinTable:'Am Tisch mitspielen',code:'Raumcode',joinHint:'Mit der Handy-Kamera scannen oder den Code eingeben',devices:'Geräte',noDevices:'Noch niemand verbunden …',offline:'getrennt',startGame:'Spiel starten',waitStart:'Verbunden. Warte, bis der Tisch das Spiel startet …',whoHere:'Wer spielt an diesem Handy?',addPlayer:'+ Weiterer Spieler an diesem Handy',join:'Beitreten',connecting:'Verbinde …',connFail:'Keine Verbindung. Code prüfen. Gast- und Hotel-WLANs trennen Geräte oft voneinander – dann Heim-WLAN, mobile Daten oder den Hotspot des Tisch-Geräts nutzen.',isTurn:n=>`${n} ist dran`,chooses:n=>`${n} wählt eine Farbe …`,choosesSwap:n=>`${n} wählt, mit wem getauscht wird …`,soon:n=>`Gleich bist du dran, ${n}`,tableLabel:'Tisch',seatsFull:'Der Tisch ist voll (maximal 8 Spieler).',started:'Das Spiel läuft schon ohne dieses Gerät.',leave:'Verlassen',waitTable:'Der Tisch entscheidet, wie es weitergeht.',lost:'Verbindung zum Tisch unterbrochen.',offTurn:n=>`${n} ist nicht verbunden.`,botTake:'Bot übernimmt',endedT:'Spiel beendet',endedP:'Der Tisch hat das Spiel beendet.',reconnect:'Neu verbinden',needNet:'Alle Geräte ins selbe WLAN oder den Hotspot des Tisch-Geräts – kein Gast-WLAN, das trennt die Geräte voneinander. Für den Verbindungsaufbau ist kurz Internet nötig.',
  paused:'Spiel pausiert – Bots warten, bis du weiterspielst.',
@@ -363,6 +367,7 @@ en:{
  stats:'Anonymous count of visits and game starts via GoatCounter – no IP addresses or other personal data stored.',
  howto:'Rules & FAQ',compare:'Comparison',
  licSub:'You may share and adapt it, even commercially – credit “tunfox” and link the licence. Fonts: Jost, Outfit, Bowlby One (SIL Open Font License).',
+ share:'Share game',shareT:'Share OhWeh',shareP:'Scan with the phone camera – the game opens right away in the browser. Free, no app, no sign-up.',shareSend:'Send link',shareCopy:'Copy link',shareDone:'Copied ✓',shareText:'OhWeh – the card game for one phone. Just open it in the browser:',
  install:'Add to Home Screen',instTitle:'Save OhWeh as an app',instFrame:'This doesn’t work inside the Claude window. Open the game directly in your browser:',instIOS:['In Safari, tap Share at the bottom (square with arrow)','Choose “Add to Home Screen”','Tap “Add” in the top right'],instOther:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',instOffline:'After that OhWeh starts like an app – even offline.',
  multiH:'Several devices',multiSub:'One device is the table (e.g. an iPad with hotspot), everyone else plays on their phone – iPhone and Android mixed. Up to 8 players, several per phone possible.',multiFrame:'Not possible inside Claude – open the game directly:',openTable:'Open table',joinTable:'Join a table',code:'Room code',joinHint:'Scan with your phone camera or enter the code',devices:'Devices',noDevices:'Nobody connected yet …',offline:'disconnected',startGame:'Start game',waitStart:'Connected. Waiting for the table to start …',whoHere:'Who is playing on this phone?',addPlayer:'+ Another player on this phone',join:'Join',connecting:'Connecting …',connFail:'No connection. Check the code. Guest and hotel Wi-Fi often keep devices apart – use home Wi-Fi, mobile data or the table device’s hotspot instead.',isTurn:n=>`${n}'s turn`,chooses:n=>`${n} is picking a colour …`,choosesSwap:n=>`${n} is choosing who to swap with …`,soon:n=>`You're up next, ${n}`,tableLabel:'Table',seatsFull:'The table is full (max. 8 players).',started:'The game already started without this device.',leave:'Leave',waitTable:'The table decides what happens next.',lost:'Connection to the table lost.',offTurn:n=>`${n} is not connected.`,botTake:'Let a bot take over',endedT:'Game over',endedP:'The table has ended the game.',reconnect:'Reconnect',needNet:'Put all devices on the same Wi-Fi or the table device’s hotspot – not a guest Wi-Fi, which keeps devices apart. Connecting needs internet briefly.',
  paused:'Game paused – bots wait until you resume.',
@@ -411,6 +416,7 @@ es:{
  stats:'Recuento anónimo de visitas y partidas con GoatCounter, sin guardar direcciones IP ni otros datos personales.',
  howto:'Reglas y FAQ',compare:'Comparativa',
  licSub:'Puedes compartirlo y adaptarlo, incluso con fines comerciales, citando a «tunfox» y la licencia. Fuentes: Jost, Outfit, Bowlby One (SIL Open Font License).',
+ share:'Compartir juego',shareT:'Compartir OhWeh',shareP:'Escanea con la cámara del móvil: el juego se abre al momento en el navegador. Gratis, sin app y sin registro.',shareSend:'Enviar enlace',shareCopy:'Copiar enlace',shareDone:'Copiado ✓',shareText:'OhWeh, el juego de cartas para un solo móvil. Ábrelo en el navegador:',
  install:'Añadir a pantalla de inicio',instTitle:'Guardar OhWeh como app',instFrame:'Desde la ventana de Claude no funciona. Abre el juego directamente en el navegador:',instIOS:['En Safari, toca Compartir abajo (cuadrado con flecha)','Elige «Añadir a pantalla de inicio»','Toca «Añadir» arriba a la derecha'],instOther:'En el menú del navegador (⋮) elige «Instalar aplicación» o «Añadir a pantalla de inicio».',instOffline:'Después OhWeh se abre como una app, incluso sin internet.',
  multiH:'Varios dispositivos',multiSub:'Un dispositivo es la mesa (p. ej. un iPad con punto de acceso), los demás juegan con su móvil, iPhone y Android mezclados. Hasta 8 jugadores, también varios por móvil.',multiFrame:'No es posible dentro de Claude; abre el juego directamente:',openTable:'Abrir mesa',joinTable:'Unirse a una mesa',code:'Código',joinHint:'Escanéalo con la cámara del móvil o escribe el código',devices:'Dispositivos',noDevices:'Aún no hay nadie conectado …',offline:'desconectado',startGame:'Empezar',waitStart:'Conectado. Esperando a que la mesa empiece …',whoHere:'¿Quién juega en este móvil?',addPlayer:'+ Otro jugador en este móvil',join:'Unirse',connecting:'Conectando …',connFail:'Sin conexión. Revisa el código. Las wifis de invitados y de hotel suelen aislar los dispositivos: usa la wifi de casa, datos móviles o el punto de acceso de la mesa.',isTurn:n=>`Le toca a ${n}`,chooses:n=>`${n} está eligiendo color …`,choosesSwap:n=>`${n} elige con quién cambiar …`,soon:n=>`Enseguida te toca, ${n}`,tableLabel:'Mesa',seatsFull:'La mesa está llena (máx. 8 jugadores).',started:'La partida ya empezó sin este dispositivo.',leave:'Salir',waitTable:'La mesa decide cómo seguir.',lost:'Se perdió la conexión con la mesa.',offTurn:n=>`${n} no está conectado.`,botTake:'Que juegue un bot',endedT:'Partida terminada',endedP:'La mesa ha terminado la partida.',reconnect:'Reconectar',needNet:'Pon todos los dispositivos en la misma wifi o en el punto de acceso de la mesa, no en una wifi de invitados, que aísla los dispositivos. Para conectarse hace falta internet un momento.',
  paused:'Partida en pausa: los bots esperan a que sigas.',
@@ -459,6 +465,7 @@ fr:{
  stats:'Comptage anonyme des visites et des parties avec GoatCounter, sans adresse IP ni autre donnée personnelle.',
  howto:'Règles et FAQ',compare:'Comparatif',
  licSub:'Partage et adaptation autorisés, même commercialement – en citant « tunfox » et la licence. Polices : Jost, Outfit, Bowlby One (SIL Open Font License).',
+ share:'Partager le jeu',shareT:'Partager OhWeh',shareP:'Scanne avec l’appareil photo du téléphone : le jeu s’ouvre aussitôt dans le navigateur. Gratuit, sans appli ni inscription.',shareSend:'Envoyer le lien',shareCopy:'Copier le lien',shareDone:'Copié ✓',shareText:'OhWeh – le jeu de cartes sur un seul téléphone. À ouvrir dans le navigateur :',
  install:'Sur l’écran d’accueil',instTitle:'Enregistrer OhWeh comme app',instFrame:'Impossible depuis la fenêtre Claude. Ouvre le jeu directement dans le navigateur :',instIOS:['Dans Safari, touche Partager en bas (carré avec flèche)','Choisis « Sur l’écran d’accueil »','Touche « Ajouter » en haut à droite'],instOther:'Dans le menu du navigateur (⋮), choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',instOffline:'Ensuite OhWeh s’ouvre comme une app – même hors ligne.',
  multiH:'Plusieurs appareils',multiSub:'Un appareil sert de table (p. ex. un iPad en partage de connexion), les autres jouent sur leur téléphone – iPhone et Android mélangés. Jusqu’à 8 joueurs, plusieurs par téléphone possible.',multiFrame:'Impossible dans Claude – ouvre le jeu directement :',openTable:'Ouvrir la table',joinTable:'Rejoindre une table',code:'Code',joinHint:'Scanne avec l’appareil photo ou saisis le code',devices:'Appareils',noDevices:'Personne n’est encore connecté …',offline:'déconnecté',startGame:'Commencer',waitStart:'Connecté. En attente du lancement par la table …',whoHere:'Qui joue sur ce téléphone ?',addPlayer:'+ Un autre joueur sur ce téléphone',join:'Rejoindre',connecting:'Connexion …',connFail:'Pas de connexion. Vérifie le code. Les Wi-Fi invités et d’hôtel isolent souvent les appareils : utilise le Wi-Fi de la maison, les données mobiles ou le partage de connexion de la table.',isTurn:n=>`À ${n} de jouer`,chooses:n=>`${n} choisit une couleur …`,choosesSwap:n=>`${n} choisit avec qui échanger …`,soon:n=>`C’est bientôt à toi, ${n}`,tableLabel:'Table',seatsFull:'La table est complète (8 joueurs max.).',started:'La partie a déjà commencé sans cet appareil.',leave:'Quitter',waitTable:'La table décide de la suite.',lost:'Connexion à la table perdue.',offTurn:n=>`${n} n’est pas connecté.`,botTake:'Un bot prend le relais',endedT:'Partie terminée',endedP:'La table a mis fin à la partie.',reconnect:'Se reconnecter',needNet:'Mets tous les appareils sur le même Wi-Fi ou le partage de connexion de la table – pas sur un Wi-Fi invité, qui isole les appareils. La connexion demande brièvement internet.',
  paused:'Partie en pause – les bots attendent que tu reprennes.',
@@ -537,7 +544,7 @@ try{const n=JSON.parse(localStorage.getItem('ohno-mynames')||'null');if(Array.is
 function loadScript(src,glob){return new Promise((ok,no)=>{if(window[glob])return ok();const x=document.createElement('script');x.src=src;x.onload=()=>window[glob]?ok():no();x.onerror=no;document.head.appendChild(x)})}
 const mkCode=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
 const peerId=c=>'ohno-tf-'+c.toUpperCase();
-const joinUrl=()=>(location.protocol==='https:'&&!/claude/.test(location.hostname)?location.origin+location.pathname:'https://tunfox.github.io/Ohno/')+'#join-'+NET.code;
+const joinUrl=()=>(location.protocol==='https:'&&!/claude/.test(location.hostname)?location.origin+location.pathname:'https://tunfox.github.io/ohweh/')+'#join-'+NET.code;
 const seatCount=()=>NET.devs.reduce((a,d)=>a+d.names.length,0)+NET.bots;
 const mySeats=()=>S.players?S.players.map((p,i)=>p.dev===NET.dev?i:-1).filter(i=>i>=0):[];
 const sendTo=(d,m)=>{try{if(d.conn&&d.conn.open)d.conn.send(m)}catch(e){}};
@@ -628,7 +635,10 @@ let DP=null;
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const GAME_URL='https://tunfox.github.io/Ohno/';
+const GAME_URL='https://tunfox.github.io/ohweh/';
+// Teilen-QR für GAME_URL, vorab erzeugt (Version 3, Fehlerkorrektur Q). Bei neuer Adresse neu erzeugen.
+const SHARE_QR='<svg role="img" aria-label="QR-Code: tunfox.github.io/ohweh" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#111" d="M2 2.5h7m2 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m5 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h4m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h3m1 0h5m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m2 0h2m2 0h2m-18 1h3m1 0h2m2 0h3m1 0h2m2 0h3m6 0h2m-28 1h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h2m1 0h8m2 0h1m-29 1h3m3 0h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h2m-27 1h3m3 0h2m1 0h2m2 0h2m4 0h1m2 0h2m3 0h1m-28 1h2m2 0h3m3 0h2m2 0h3m1 0h3m1 0h1m2 0h3m-29 1h1m1 0h1m1 0h1m2 0h1m2 0h5m1 0h2m1 0h1m2 0h2m1 0h4m-27 1h2m1 0h8m2 0h1m2 0h2m3 0h3m1 0h2m-28 1h1m3 0h1m2 0h2m1 0h1m1 0h2m1 0h1m3 0h1m3 0h2m-26 1h1m2 0h5m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h3m2 0h1m-27 1h3m4 0h1m2 0h1m3 0h2m2 0h1m4 0h2m-27 1h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m-20 1h1m3 0h1m3 0h1m5 0h3m1 0h3m1 0h4m-28 1h1m2 0h1m1 0h2m2 0h4m2 0h3m1 0h5m1 0h2m-20 1h5m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2m-29 1h7m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m1 0h1m4 0h1m1 0h1m4 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h2m3 0h2m1 0h7m-27 1h1m1 0h3m1 0h1m1 0h2m4 0h1m4 0h1m4 0h4m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h3m6 0h1m2 0h1m4 0h1m-29 1h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-28 1h7m5 0h4m4 0h4m3 0h1"/></svg>';
+const SHARE_ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(S.phase==='setup')render()});
 window.addEventListener('appinstalled',()=>{DP=null;gcEvent('installiert');if(S.phase==='setup')render()});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!inFrame){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
@@ -923,7 +933,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v36';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v37';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -1031,7 +1041,7 @@ function rSetup(){const d=D();
 // Startseite mit zwei Reitern: ein Handy / mehrere Geräte; Design, Töne und Regeln gelten für beide
  const tab=cfg.tab==='multi'?'multi':'one';
  const hero=` <header class="hero"><div class="fan">${fan}</div><h1>OhWeh!</h1><p>${esc(d.tagline)}</p>
-   ${standalone()?'':`<button class="btn ghost inst" data-a="install"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${esc(d.install)}</button>`}
+   <div class="hbtns">${standalone()?'':`<button class="btn ghost inst" data-a="install"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${esc(d.install)}</button>`}<button class="btn ghost inst" data-a="share">${SHARE_ICO}${esc(d.share)}</button></div>
   <div class="langs" role="group" aria-label="${esc(d.language)}">${LANGS.map(([k,n])=>`<button data-a="lang" data-l="${k}" class="${cfg.lang===k?'on':''}" aria-pressed="${cfg.lang===k}">${n}</button>`).join('')}</div></header>
 `;
  const tabsBar=` <nav class="tabs" role="tablist">
@@ -1168,7 +1178,7 @@ function rWin(){const P=S.players,w=P[S.winner],pls=S.place||[],k=pls.indexOf(S.
  const more=!S.over&&active().length>=2;
  return `<section class="win"><div class="fan" style="display:flex;align-items:flex-end;height:120px">${[{c:'y',v:'9'},{c:'w',v:'wild'},{c:'g',v:'rev'}].map(c=>card(c)).join('')}</div>
  <p class="pl-k">${esc(t('place',k))}</p><h1>${esc(k===1?t('won',w.n):t('done',w.n))}</h1><p style="margin:0;color:var(--mut)">${esc(S.msg)}</p><ol class="rank">${rows}</ol>
- <div class="btns">${NET.role==='client'?`<p class="sub">${esc(t('waitTable'))}</p>`:more?`<button class="btn big" data-a="cont">${esc(t('contBtn',pls.length+1))}</button><button class="btn big ghost" data-a="again">${esc(t('newRound'))}</button>`:`<button class="btn big" data-a="again">${esc(t('newRound'))}</button><button class="btn big ghost" data-a="quit">${esc(t('settings'))}</button>`}</div></section>`}
+ <div class="btns">${NET.role==='client'?`<p class="sub">${esc(t('waitTable'))}</p>`:more?`<button class="btn big" data-a="cont">${esc(t('contBtn',pls.length+1))}</button><button class="btn big ghost" data-a="again">${esc(t('newRound'))}</button>`:`<button class="btn big" data-a="again">${esc(t('newRound'))}</button><button class="btn big ghost" data-a="quit">${esc(t('settings'))}</button>`}</div>${NET.role==='client'?'':`<button class="btn ghost shm" data-a="share">${SHARE_ICO}${esc(t('share'))}</button>`}</section>`}
 
 function rModal(){const m=S.modal,d=D();
  if(m.t==='color')return '';
@@ -1176,13 +1186,15 @@ function rModal(){const m=S.modal,d=D();
  if(m.t==='ended')return `<div class="ov"><div class="dlg"><h2>${esc(d.endedT)}</h2><p>${esc(d.endedP)}</p><div class="btns"><button class="btn" data-a="close">OK</button></div></div></div>`;
  if(m.t==='inst'){const st=(d.instIOS||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   return `<div class="ov"><div class="dlg"><h2>${esc(d.instTitle)}</h2>${inFrame?`<p>${esc(d.instFrame)}</p><p><a class="glink" href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace('https://','')}</a></p>`:''}${isIOS||inFrame?`<ol class="steps">${st}</ol>`:`<p>${esc(d.instOther)}</p>`}<p class="sub" style="margin:10px 0 14px">${esc(d.instOffline)}</p><div class="btns"><button class="btn" data-a="close">OK</button></div></div></div>`}
+ if(m.t==='share')return `<div class="ov"><div class="dlg shdlg"><h2>${esc(d.shareT)}</h2><div class="qr shqr">${SHARE_QR}</div><p class="sub">${esc(d.shareP)}</p><p><a class="glink" href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace('https://','').replace(/\/$/,'')}</a></p>
+  <div class="btns">${navigator.share?`<button class="btn" data-a="shsend">${esc(d.shareSend)}</button>`:''}<button class="btn ${navigator.share?'ghost':''}" data-a="shcopy">${esc(m.copied?d.shareDone:d.shareCopy)}</button><button class="btn ghost" data-a="shclose">OK</button></div></div></div>`;
  if(m.t==='swap')return `<div class="ov"><div class="dlg"><h2>${esc(d.swapQ)}</h2><div class="tgts">${S.players.map((q,i)=>i===S.cur||q.out?'':`<button data-a="tgt" data-i="${i}"><span>${esc(q.n)}</span><b>${esc(t('cards',q.h.length))}</b></button>`).join('')}</div></div></div>`;
  if(m.q)return `<div class="ov"><div class="dlg"><h2>${esc(d.quitQ)}</h2><p style="color:var(--mut);margin-top:0">${esc(d.quitSub)}</p><div class="btns"><button class="btn ghost" data-a="menu">${esc(d.no)}</button><button class="btn warn" data-a="quit">${esc(d.yesQuit)}</button></div></div></div>`;
  return `<div class="ov"><div class="dlg"><h2>${esc(d.menu)}</h2>${S.paused?`<p class="pz">${esc(d.paused)}</p>`:''}
   <div class="row2" style="margin-top:0">${langSel()}${themeSel()}${toneSel()}${timerSel()}<label for="vc">${esc(d.voice)}<select id="vc">${voiceOpts()}</select></label></div>
   <h3>${esc(d.sound)}</h3>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}${IOS?tgRow('iTick',d.iTick):''}
   <h3>${esc(d.rules_h)}</h3>${tgRow('call',d.rules.call)}${tgRow('cvd',d.cvd)}
-  <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div><p class="diag" style="text-align:center;font-size:11px;color:var(--mut);margin:12px 0 0">${esc(hxDiag())}</p></div></div>`}
+  <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div><button class="btn ghost shm" data-a="share" data-from="menu">${SHARE_ICO}${esc(d.share)}</button><p class="diag" style="text-align:center;font-size:11px;color:var(--mut);margin:12px 0 0">${esc(hxDiag())}</p></div></div>`}
 
 function render(){
  document.documentElement.lang=cfg.lang;
@@ -1231,6 +1243,10 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
  else if(a==='dec'){cfg.n=Math.max(2,cfg.n-1);save();render()}
  else if(a==='lang'){cfg.lang=el.dataset.l;save();render()}
  else if(a==='install'){if(DP&&!inFrame){DP.prompt();(DP.userChoice||Promise.resolve()).finally(()=>{DP=null;render()})}else{S.modal={t:'inst'};render()}}
+ else if(a==='share'){const back=el.dataset.from==='menu'||(S.modal&&S.modal.t==='menu');S.modal={t:'share',back};if(!back)pauseGame();render();gcEvent('teilen-geoeffnet')}
+ else if(a==='shclose'){const back=S.modal&&S.modal.back;S.modal=back?{t:'menu'}:null;if(!back)resumeGame();render()}
+ else if(a==='shsend'){const d=D();try{navigator.share({title:'OhWeh',text:d.shareText,url:GAME_URL}).then(()=>gcEvent('teilen-gesendet')).catch(()=>{})}catch(e){}}
+ else if(a==='shcopy'){const done=()=>{if(S.modal&&S.modal.t==='share'){S.modal.copied=true;render()}};try{navigator.clipboard.writeText(GAME_URL).then(done,()=>{})}catch(e){}}
  else if(a==='tab'){cfg.tab=el.dataset.v==='multi'?'multi':'one';save();render()}
  else if(a==='theme'){cfg.theme=el.dataset.t;save();render()}
  else if(a==='start'||a==='again'){newGame()}

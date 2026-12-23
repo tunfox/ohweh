@@ -1,7 +1,8 @@
 // OhWeh – Offline-Speicher (© 2026 tunfox, CC BY 4.0)
 // Spielseite: online immer frisch. Übrige Dateien: sofort aus dem Speicher, Aktualisierung im Hintergrund.
 // Bei Änderungen an der Spielversion VERSION hochzählen.
-const VERSION = 'ohno-v36';
+// Nur Caches mit Präfix ohweh- anfassen: Die alte Adresse /Ohno/ liegt auf derselben Domain und teilt sich den Speicher.
+const VERSION = 'ohweh-v37';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png'];
 
@@ -12,7 +13,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))));
+    Promise.all(keys.filter(k => k.startsWith('ohweh-') && k !== VERSION).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 

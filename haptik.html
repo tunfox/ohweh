@@ -56,7 +56,7 @@ function scriptTick(){const l=document.createElement('label');l.style.cssText='p
 // Geräteinfo: iOS-Version aus der Kennung, Schalter-Unterstützung, installierte Spielversion
 (async()=>{const ua=navigator.userAgent;const m=ua.match(/Version\/(\d+(?:\.\d+)*)/);
  const sw=('switch' in document.createElement('input'))?'ja':'nein';
- let ver='–';try{const k=await caches.keys();ver=k.filter(x=>x.startsWith('ohno')).join(', ')||'–'}catch(e){}
+ let ver='–';try{const k=await caches.keys();ver=k.filter(x=>x.startsWith('ohweh')).join(', ')||'–'}catch(e){}
  document.getElementById('info').textContent='Safari-Version (≈ iOS): '+(m?m[1]:'?')+' · Schalter-Element: '+sw+' · Spiel-Cache: '+ver+' · '+ua})();
 </script>
 </body></html>
