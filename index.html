@@ -136,6 +136,7 @@ h2{font-size:19px;margin:0 0 8px;font-weight:600}
 input[type=text],select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid #ffffff22;background:#130a19;color:var(--ink)}
 .tg{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #ffffff14;cursor:pointer}
 .tg:first-of-type{border-top:0}
+.tg.sub{margin-left:18px;padding-left:12px;border-top:0;border-left:2px solid #ffffff22}.tg.sub span{font-size:15px}
 .tg span{flex:1}.tg small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
 .sw{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:15px;background:#ffffff2a;position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
@@ -296,7 +297,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 const COLS=['r','y','g','b'];
 // [Schlüssel, Standard, Beispielfarbe]
 const KSPEC=[['skip',true,'r'],['rev',true,'g'],['d2',true,'b'],['wild',true,'w'],['d4',true,'w'],['swap',true,'y'],['mix',true,'w'],['rot',false,'r'],['all',false,'g']];
-const KRULES=[['stack',true],['playDrawn',true],['playTake',false],['noBlack',false],['call',true]];
+const KRULES=[['stack',true],['playDrawn',true],['playTake',false],['noBlack',false],['noBlackCounter',true],['call',true]];
 const KSND=[['speech',true],['sBuzz',true],['vib',true],['sLaugh',true],['aPlay',true],['aDraw',true],['aCall',true],['aTurn',true]];
 const VO=['0','1','2','3','4','5','6','7','8','9','skip','rev','d2','swap','rot','all','wild','mix','d4'];
 const LANGS=[['de','Deutsch'],['en','English'],['es','Español'],['fr','Français']];
@@ -311,7 +312,7 @@ de:{
  col:{r:'Rot',y:'Gelb',g:'Grün',b:'Blau'},
  lab:{skip:'Aussetzen',rev:'Richtungswechsel',d2:'+2',d4:'+4',wild:'Farbwahl',swap:'Tausch',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe abwerfen'},
  spec:{skip:['Aussetzen','Der Nächste wird übersprungen'],rev:['Richtungswechsel','Die Spielrichtung dreht sich um'],d2:['+2','Der Nächste zieht 2 Karten'],wild:['Farbwahl','Joker, du bestimmst die Farbe'],d4:['+4 Farbwahl','Joker, der Nächste zieht 4'],swap:['Karten tauschen','Tausche deine Hand mit einem Mitspieler'],mix:['Alle mischen','Alle Handkarten werden eingesammelt und neu verteilt'],rot:['Hände weitergeben','Jeder reicht seine Hand in Spielrichtung weiter'],all:['Farbe abwerfen','Lege zusätzlich alle Karten dieser Farbe ab']},
- rules:{playTake:['Nach Strafkarten legen','Nach +2 oder +4 nimmst du die Karten auf und darfst trotzdem noch eine passende Karte legen. Aus: Damit ist dein Zug vorbei.'],noBlack:['Kein Schwarz auf Schwarz','Farbwahl, +4 und andere schwarze Karten dürfen nicht auf eine schwarze Karte – das gilt auch fürs Stapeln von +4.'],stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
+ rules:{playTake:['Nach Strafkarten legen','Nach +2 oder +4 nimmst du die Karten auf und darfst trotzdem noch eine passende Karte legen. Aus: Damit ist dein Zug vorbei.'],noBlack:['Kein Schwarz auf Schwarz','Farbwahl, +4 und andere schwarze Karten dürfen nicht auf eine schwarze Karte.'],noBlackCounter:['Kontern trotzdem erlaubt','Eine +4 darfst du weiter mit einer +4 kontern. Aus: Auf +4 heißt es immer aufnehmen.'],stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
  iTick:['iPhone-Tick (Test)','Kurzer Tick beim Antippen der Spielknöpfe. Experimentell – bei Problemen ausschalten'],
  snd:{speech:['Sprachausgabe','Hauptschalter: aus = keine Ansagen und keine Sprüche, egal was unten eingestellt ist'],sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (nicht auf dem iPhone)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
  tones:{off:'Keine Sprüche',fun:'Witzig',normal:'Normal',adult:'Erwachsen (mit Flüchen)',mix:'Alles gemischt'},
@@ -339,7 +340,7 @@ de:{
  zone:'Ruf-Zone',zoneOpen:'jetzt rufen, wer muss',zoneShut:'Fenster zu',callSmall:'Letzte Karte',called:'Letzte Karte gerufen!',missed:'Nicht gerufen – Strafkarte!',menu:'Menü',
  inPile:n=>`${n} im Stapel`,thinking:n=>`${n} überlegt`,handHead:(n,k,f)=>`${n} · ${k} ${pl(k,'Karte','Karten')}${f==null?'':` · ${f} passen`}`,
  chooseColor:'Welche Farbe wünschst du dir? Wisch ruhig durch deine Hand.',drewFits:c=>`Gezogen: ${c} – passt! Ablegen oder behalten.`,drewNo:c=>`Gezogen: ${c} – passt nicht. Dein Zug ist vorbei.`,deckEmpty:'Kein Stapel mehr da. Dein Zug ist vorbei.',
- owe:k=>`Ruf vergessen! Erst ${k} ${pl(k,'Strafkarte','Strafkarten')} ziehen.`,pendOpen:k=>`+${k} offen – kontern oder aufnehmen`,btnPen:k=>`${pl(k,'Strafkarte','Strafkarten')} ziehen (${k})`,btnTake:k=>`Ich nehme ${k} auf`,
+ owe:k=>`Ruf vergessen! Erst ${k} ${pl(k,'Strafkarte','Strafkarten')} ziehen.`,pendOpen:k=>`+${k} offen – kontern oder aufnehmen`,pendOnly:k=>`+${k} offen – aufnehmen`,btnPen:k=>`${pl(k,'Strafkarte','Strafkarten')} ziehen (${k})`,btnTake:k=>`Ich nehme ${k} auf`,
  lay:'Ablegen',keep:'Behalten, Zug beenden',endTurn:'Zug beenden',draw:'Ziehen',onHand:k=>`${k} auf der Hand`,
  place:k=>`${k}. Platz`,won:n=>`${n} hat gewonnen!`,done:n=>`${n} ist fertig!`,contBtn:k=>`Weiterspielen um Platz ${k}`,newRound:'Neue Runde',settings:'Einstellungen',
  swapQ:'Mit wem tauschst du?',quitQ:'Spiel wirklich beenden?',quitSub:'Der aktuelle Spielstand geht verloren.',no:'Nein',yesQuit:'Ja, beenden',resume:'Weiterspielen',endGame:'Spiel beenden',
@@ -360,7 +361,7 @@ en:{
  col:{r:'Red',y:'Yellow',g:'Green',b:'Blue'},
  lab:{skip:'Skip',rev:'Reverse',d2:'+2',d4:'Wild +4',wild:'Wild',swap:'Swap',mix:'Shuffle all',rot:'Pass hands',all:'Colour dump'},
  spec:{skip:['Skip','The next player is skipped'],rev:['Reverse','Play direction flips'],d2:['+2','Next player draws 2'],wild:['Wild','Joker – you pick the colour'],d4:['Wild +4','Joker – next player draws 4'],swap:['Swap hands','Swap your hand with another player'],mix:['Shuffle all','All hands are collected and dealt again'],rot:['Pass hands','Everyone passes their hand on'],all:['Colour dump','Also discard all your cards of that colour']},
- rules:{playTake:['Play after penalty cards','After a +2 or +4 you take the cards and may still play a fitting card. Off: your turn ends there.'],noBlack:['No black on black','Wild, +4 and other black cards may not go on a black card – this also applies to stacking +4.'],stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
+ rules:{playTake:['Play after penalty cards','After a +2 or +4 you take the cards and may still play a fitting card. Off: your turn ends there.'],noBlack:['No black on black','Wild, +4 and other black cards may not go on a black card.'],noBlackCounter:['Countering still allowed','You may still counter a +4 with a +4. Off: a +4 always means taking the cards.'],stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
  iTick:['iPhone tap tick (beta)','Short tick when tapping game buttons. Experimental – switch off if anything misbehaves'],
  snd:{speech:['Voice output','Master switch: off = no announcements and no banter, whatever is set below'],sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (not on iPhone)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
  tones:{off:'No banter',fun:'Funny',normal:'Normal',adult:'Adult (swearing)',mix:'All mixed'},
@@ -388,7 +389,7 @@ en:{
  zone:'Call zone',zoneOpen:'call now if you must',zoneShut:'window closed',callSmall:'Last card',called:'Last card called!',missed:'Not called – penalty card!',menu:'Menu',
  inPile:n=>`${n} in the deck`,thinking:n=>`${n} is thinking`,handHead:(n,k,f)=>`${n} · ${k} ${pl(k,'card','cards')}${f==null?'':` · ${f} playable`}`,
  chooseColor:'Which colour do you want? Feel free to swipe through your hand.',drewFits:c=>`Drew ${c} – it fits! Play it or keep it.`,drewNo:c=>`Drew ${c} – no match. Your turn is over.`,deckEmpty:'The deck is empty. Your turn is over.',
- owe:k=>`Forgot to call! Draw ${k} penalty ${pl(k,'card','cards')} first.`,pendOpen:k=>`+${k} pending – counter or take it`,btnPen:k=>`Draw penalty (${k})`,btnTake:k=>`Take ${k}`,
+ owe:k=>`Forgot to call! Draw ${k} penalty ${pl(k,'card','cards')} first.`,pendOpen:k=>`+${k} pending – counter or take it`,pendOnly:k=>`+${k} pending – take it`,btnPen:k=>`Draw penalty (${k})`,btnTake:k=>`Take ${k}`,
  lay:'Play',keep:'Keep it, end turn',endTurn:'End turn',draw:'Draw',onHand:k=>`${k} in hand`,
  place:k=>`${ordEN(k)} place`,won:n=>`${n} wins!`,done:n=>`${n} is out!`,contBtn:k=>`Play on for ${ordEN(k)} place`,newRound:'New round',settings:'Settings',
  swapQ:'Swap with whom?',quitQ:'Really end the game?',quitSub:'The current game will be lost.',no:'No',yesQuit:'Yes, end it',resume:'Resume',endGame:'End game',
@@ -409,7 +410,7 @@ es:{
  col:{r:'Rojo',y:'Amarillo',g:'Verde',b:'Azul'},
  lab:{skip:'Salto',rev:'Cambio de sentido',d2:'+2',d4:'Comodín +4',wild:'Comodín',swap:'Cambio',mix:'Mezclar todo',rot:'Pasar manos',all:'Descarte'},
  spec:{skip:['Salto','El siguiente pierde el turno'],rev:['Cambio de sentido','Se invierte el sentido del juego'],d2:['+2','El siguiente roba 2'],wild:['Comodín','Tú eliges el color'],d4:['Comodín +4','El siguiente roba 4'],swap:['Cambiar mano','Cambia tu mano con otro jugador'],mix:['Mezclar todo','Se recogen todas las manos y se reparten de nuevo'],rot:['Pasar manos','Todos pasan su mano al siguiente'],all:['Descarte de color','Descarta además todas tus cartas de ese color']},
- rules:{playTake:['Jugar tras el castigo','Tras un +2 o +4 robas las cartas y aún puedes jugar una carta que valga. Apagado: ahí termina tu turno.'],noBlack:['Nada de negro sobre negro','Comodín, +4 y otras cartas negras no se pueden jugar sobre una carta negra; también al acumular +4.'],stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
+ rules:{playTake:['Jugar tras el castigo','Tras un +2 o +4 robas las cartas y aún puedes jugar una carta que valga. Apagado: ahí termina tu turno.'],noBlack:['Nada de negro sobre negro','Comodín, +4 y otras cartas negras no se pueden jugar sobre una carta negra.'],noBlackCounter:['Contraatacar sí se permite','Un +4 se puede seguir contraatacando con otro +4. Apagado: ante un +4 siempre toca robar.'],stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
  iTick:['Toque iPhone (beta)','Toque breve al pulsar los botones del juego. Experimental: desactívalo si algo falla'],
  snd:{speech:['Voz','Interruptor general: apagado = ni anuncios ni comentarios, se ajuste lo que se ajuste abajo'],sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (no en iPhone)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
  tones:{off:'Sin comentarios',fun:'Divertidos',normal:'Normales',adult:'Adultos (con tacos)',mix:'Todo mezclado'},
@@ -437,7 +438,7 @@ es:{
  zone:'Zona de aviso',zoneOpen:'avisa ahora si te toca',zoneShut:'ventana cerrada',callSmall:'Última carta',called:'¡Última carta avisada!',missed:'¡Sin avisar: carta de castigo!',menu:'Menú',
  inPile:n=>`${n} en el mazo`,thinking:n=>`${n} está pensando`,handHead:(n,k,f)=>`${n} · ${k} ${pl(k,'carta','cartas')}${f==null?'':` · ${f} jugables`}`,
  chooseColor:'¿Qué color quieres? Puedes deslizar por tu mano.',drewFits:c=>`Has robado ${c}: ¡vale! Juégala o quédatela.`,drewNo:c=>`Has robado ${c}: no vale. Fin de tu turno.`,deckEmpty:'No quedan cartas en el mazo. Fin de tu turno.',
- owe:k=>`¡Olvidaste avisar! Primero roba ${k} ${pl(k,'carta','cartas')} de castigo.`,pendOpen:k=>`+${k} pendiente: contraataca o roba`,btnPen:k=>`Robar castigo (${k})`,btnTake:k=>`Robo ${k}`,
+ owe:k=>`¡Olvidaste avisar! Primero roba ${k} ${pl(k,'carta','cartas')} de castigo.`,pendOpen:k=>`+${k} pendiente: contraataca o roba`,pendOnly:k=>`+${k} pendiente: a robar`,btnPen:k=>`Robar castigo (${k})`,btnTake:k=>`Robo ${k}`,
  lay:'Jugar',keep:'Quedármela y terminar',endTurn:'Terminar turno',draw:'Robar',onHand:k=>`${k} en la mano`,
  place:k=>`${k}.º puesto`,won:n=>`¡${n} gana!`,done:n=>`¡${n} ha terminado!`,contBtn:k=>`Seguir por el ${k}.º puesto`,newRound:'Nueva ronda',settings:'Ajustes',
  swapQ:'¿Con quién cambias?',quitQ:'¿Terminar la partida?',quitSub:'Se perderá la partida actual.',no:'No',yesQuit:'Sí, terminar',resume:'Seguir jugando',endGame:'Terminar partida',
@@ -458,7 +459,7 @@ fr:{
  col:{r:'Rouge',y:'Jaune',g:'Vert',b:'Bleu'},
  lab:{skip:'Passe',rev:'Inversion',d2:'+2',d4:'Joker +4',wild:'Joker',swap:'Échange',mix:'Tout mélanger',rot:'Passer les mains',all:'Défausse'},
  spec:{skip:['Passe','Le joueur suivant passe son tour'],rev:['Inversion','Le sens du jeu s’inverse'],d2:['+2','Le suivant pioche 2'],wild:['Joker','Tu choisis la couleur'],d4:['Joker +4','Le suivant pioche 4'],swap:['Échange','Échange ta main avec un autre joueur'],mix:['Tout mélanger','Toutes les mains sont ramassées et redistribuées'],rot:['Passer les mains','Chacun passe sa main au suivant'],all:['Défausse couleur','Défausse aussi toutes tes cartes de cette couleur']},
- rules:{playTake:['Poser après la pénalité','Après un +2 ou +4, tu ramasses les cartes et peux encore poser une carte qui passe. Désactivé : ton tour s’arrête là.'],noBlack:['Pas de noir sur noir','Joker, +4 et autres cartes noires ne se posent pas sur une carte noire – cela vaut aussi pour cumuler les +4.'],stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
+ rules:{playTake:['Poser après la pénalité','Après un +2 ou +4, tu ramasses les cartes et peux encore poser une carte qui passe. Désactivé : ton tour s’arrête là.'],noBlack:['Pas de noir sur noir','Joker, +4 et autres cartes noires ne se posent pas sur une carte noire.'],noBlackCounter:['Contrer reste permis','Tu peux toujours contrer un +4 avec un +4. Désactivé : sur un +4, on ramasse toujours.'],stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
  iTick:['Retour iPhone (bêta)','Petit retour en touchant les boutons du jeu. Expérimental – à désactiver en cas de souci'],
  snd:{speech:['Voix','Interrupteur général : désactivé = ni annonces ni commentaires, quels que soient les réglages ci-dessous'],sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (pas sur iPhone)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
  tones:{off:'Sans commentaires',fun:'Drôles',normal:'Normaux',adult:'Adultes (avec jurons)',mix:'Tout mélangé'},
@@ -486,7 +487,7 @@ fr:{
  zone:'Zone d’annonce',zoneOpen:'annonce maintenant si besoin',zoneShut:'fenêtre fermée',callSmall:'Dernière carte',called:'Dernière carte annoncée !',missed:'Pas annoncé – carte de pénalité !',menu:'Menu',
  inPile:n=>`${n} dans la pioche`,thinking:n=>`${n} réfléchit`,handHead:(n,k,f)=>`${n} · ${k} ${pl(k,'carte','cartes')}${f==null?'':` · ${f} jouables`}`,
  chooseColor:'Quelle couleur veux-tu ? Fais défiler ta main tranquillement.',drewFits:c=>`Pioché : ${c} – elle passe ! Pose-la ou garde-la.`,drewNo:c=>`Pioché : ${c} – elle ne passe pas. Ton tour est fini.`,deckEmpty:'La pioche est vide. Ton tour est fini.',
- owe:k=>`Annonce oubliée ! Pioche d’abord ${k} ${pl(k,'carte','cartes')} de pénalité.`,pendOpen:k=>`+${k} en attente – contre ou ramasse`,btnPen:k=>`Piocher la pénalité (${k})`,btnTake:k=>`Je prends ${k}`,
+ owe:k=>`Annonce oubliée ! Pioche d’abord ${k} ${pl(k,'carte','cartes')} de pénalité.`,pendOpen:k=>`+${k} en attente – contre ou ramasse`,pendOnly:k=>`+${k} en attente – ramasse`,btnPen:k=>`Piocher la pénalité (${k})`,btnTake:k=>`Je prends ${k}`,
  lay:'Poser',keep:'Garder et finir',endTurn:'Finir le tour',draw:'Piocher',onHand:k=>`${k} en main`,
  place:k=>k===1?'1re place':`${k}e place`,won:n=>`${n} a gagné !`,done:n=>`${n} a fini !`,contBtn:k=>`Continuer pour la ${k}e place`,newRound:'Nouvelle partie',settings:'Réglages',
  swapQ:'Échanger avec qui ?',quitQ:'Vraiment quitter la partie ?',quitSub:'La partie en cours sera perdue.',no:'Non',yesQuit:'Oui, quitter',resume:'Reprendre',endGame:'Quitter la partie',
@@ -791,11 +792,13 @@ function drawN(i,k){const p=S.players[i];const got=[];
   const x=S.draw.pop();p.h.push(x);got.push(x)}
  sortH(p.h);return got}
 
+// Darf auf die offene Strafe überhaupt gekontert werden? (Regeln, nicht Handkarten)
+function canCounter(){const tc=top();return !!S.cfg.stack&&!(S.cfg.noBlack&&!S.cfg.noBlackCounter&&tc&&tc.c==='w')}
 function canPlay(c){const tc=top();
  if(S.took)return false;
  if(S.pen&&S.pen[S.cur]>0)return false;
- if(S.cfg.noBlack&&c.c==='w'&&tc.c==='w')return false;
- if(S.pend>0){if(!S.cfg.stack)return false;return tc.v==='d2'?(c.v==='d2'||c.v==='d4'):c.v==='d4'}
+ if(S.cfg.noBlack&&c.c==='w'&&tc.c==='w'&&!(S.pend>0&&S.cfg.noBlackCounter))return false;
+ if(S.pend>0){if(!canCounter())return false;return tc.v==='d2'?(c.v==='d2'||c.v==='d4'):c.v==='d4'}
  if(S.drew!=null&&!S.cfg.playDrawn&&!S.afterTake)return false;
  return c.c==='w'||c.c===S.color||c.v===tc.v}
 
@@ -827,7 +830,7 @@ function resolve(c,arg){const P=S.players,n=active().length;let step=1;const m0=
   case 'mix':{if(lastCard)break;const all=shuffle(P.flatMap(p=>p.h));P.forEach(p=>p.h=[]);let i=nx(S.cur);all.forEach(x=>{P[i].h.push(x);i=nx(i)});P.forEach(p=>sortH(p.h));S.msg+=' '+t('mixed');break}
  }
  if(c.c==='w')S.msg+=' '+t('newColor',colName(S.color));
- if(S.pend){const v=P[nx(S.cur,step)].n;S.msg+=' '+(S.cfg.stack?t('pendStack',v,S.pend):t('pendMust',v,S.pend));bl.push(banLine('hit',v,c.v==='d4'?.8:.55))}
+ if(S.pend){const v=P[nx(S.cur,step)].n;S.msg+=' '+(canCounter()?t('pendStack',v,S.pend):t('pendMust',v,S.pend));bl.push(banLine('hit',v,c.v==='d4'?.8:.55))}
  note('aPlay',S.msg.slice(m0));
  bl.filter(Boolean).forEach(x=>{S.msg+=' '+x;note('ban',x)});
  if(!/^\d$/.test(c.v))vib(['d4','mix','rot','swap'].includes(c.v)?[90,50,90,50,160]:[50,40,50]);
@@ -932,7 +935,7 @@ function botPlay(c){play(c.id);if(S.phase!=='bot')return;
  else if(S.modal&&S.modal.t==='swap'){S.modal=null;resolve(top(),botTarget())}}
 function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=me();
  if(S.pen[S.cur]>0){const k=S.pen[S.cur];drawN(S.cur,k);S.pen[S.cur]=0;note('aDraw',t('penDraw',p.n,k))}
- if(S.pend>0){const st=S.cfg.stack&&p.h.filter(canPlay);if(!st||!st.length){take();return}botPlay(botBest(st));return}
+ if(S.pend>0){const st=canCounter()&&p.h.filter(canPlay);if(!st||!st.length){take();return}botPlay(botBest(st));return}
  const opts=p.h.filter(canPlay);
  if(opts.length){botPlay(botBest(opts));return}
  const g=drawN(S.cur,1);note('aDraw',t('drawsOne',p.n));
@@ -941,7 +944,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v41';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v42';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -1037,7 +1040,7 @@ function callUno(){const c=S.chk;
  S.msg+=t('callMsg',q.n);vib([30,30,120]);if(S.cfg.aCall)speak(pick(t('callV',q.n)),'hype');render()}
 
 /* ===== Ansichten ===== */
-const tgRow=(k,txt,mini)=>`<label class="tg">${mini||''}<span>${esc(txt[0])}<small>${esc(txt[1])}</small></span><input type="checkbox" class="sw" id="t-${k}"${cfg[k]?' checked':''}></label>`;
+const tgRow=(k,txt,mini,cls)=>`<label class="tg${cls?' '+cls:''}">${mini||''}<span>${esc(txt[0])}<small>${esc(txt[1])}</small></span><input type="checkbox" class="sw" id="t-${k}"${cfg[k]?' checked':''}></label>`;
 const themeSel=()=>`<label for="th">${esc(t('design'))}<select id="th">${['bauhaus','jung'].map(k=>`<option value="${k}"${(cfg.theme||'bauhaus')===k?' selected':''}>${esc(D().themes[k])}</option>`).join('')}</select></label>`;
 const toneSel=()=>`<label for="tn">${esc(t('tone'))}<select id="tn">${['off','fun','normal','adult','mix'].map(k=>`<option value="${k}"${cfg.tone===k?' selected':''}>${esc(D().tones[k])}</option>`).join('')}</select></label>`;
 const langSel=()=>`<label for="lg">${esc(t('language'))}<select id="lg">${LANGS.map(([k,n])=>`<option value="${k}"${cfg.lang===k?' selected':''}>${n}</option>`).join('')}</select></label>`;
@@ -1071,7 +1074,7 @@ function rSetup(){const d=D();
   <label for="vr">${esc(d.tempo)}<input type="range" id="vr" min="0.8" max="1.3" step="0.05" value="${cfg.rate}"></label>
   <label for="vp">${esc(d.pitch)}<input type="range" id="vp" min="0.8" max="1.2" step="0.05" value="${cfg.pitch}"></label></div>
   <p class="sub" style="margin-top:10px"><span id="vn">${t('vfound',langVoices().length)}</span> ${esc(d.vtip)}</p></section>
- <section class="box"><h2>${esc(d.rules_h)}</h2>${KRULES.map(s=>tgRow(s[0],d.rules[s[0]])).join('')}
+ <section class="box"><h2>${esc(d.rules_h)}</h2>${KRULES.map(s=>s[0]==='noBlackCounter'?(cfg.noBlack&&cfg.stack?tgRow(s[0],d.rules[s[0]],'','sub'):''):tgRow(s[0],d.rules[s[0]])).join('')}
   <div class="row2"><label for="st">${esc(d.startCards)}<select id="st">${[5,6,7,8,9,10].map(v=>`<option${v===cfg.start?' selected':''}>${v}</option>`).join('')}</select></label>
   ${timerSel()}
   <label for="pn">${esc(d.penalty)}<select id="pn">${[1,2,3].map(v=>`<option value="${v}"${v===cfg.penN?' selected':''}>${esc(t('cards',v))}</option>`).join('')}</select></label></div></section>
@@ -1117,7 +1120,7 @@ function rTable(){const d=D(),P=S.players,p=me();
  <section class="table tcenter"><div class="piles">${back('dp')}<div class="disc">${heap()}${colLabel()}</div></div>
   <p class="dcount">${esc(t('inPile',S.draw.length))}</p>
   <h2 class="tturn">${esc(status)}</h2>${S.phase==='handover'&&!S.ready?`<div class="cd sm" id="cd">${S.cd}</div>`:''}
-  ${S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:''}<p class="msg" aria-live="polite">${esc(S.msg)}</p>
+  ${S.pend?`<div class="pend">${esc(t(canCounter()?'pendOpen':'pendOnly',S.pend))}</div>`:''}<p class="msg" aria-live="polite">${esc(S.msg)}</p>
   ${offCur()?`<div class="offl"><p>${esc(t('offTurn',p.n))}</p><button class="btn" data-a="sub">${esc(t('botTake'))}</button></div>`:''}</section></div>`}
 const offCur=()=>{const p=me();if(!p||p.bot||!p.dev||S.phase==='win'||S.phase==='bot')return false;const d=NET.devs.find(x=>x.id===p.dev);return !!d&&!d.on}
 // Handy: nicht dran oder Ruf-Fenster läuft
@@ -1141,7 +1144,7 @@ function rHo(){const p=me();
  let act;
  if(p.bot)act=S.ready?'':`<div class="cd" id="cd">${S.cd}</div><p class="ho-hint">${esc(t('botAuto',p.n))}</p>`;
  else if(!S.ready)act=`<div class="cd" id="cd">${S.cd}</div><p class="ho-hint">${esc(t('noPeek'))}</p>`;
- else if(S.pend&&!S.cfg.stack)act=`<button class="btn big warn" data-a="take">${esc(t('takeN',S.pend))}</button>`;
+ else if(S.pend&&!canCounter())act=`<button class="btn big warn" data-a="take">${esc(t('takeN',S.pend))}</button>`;
  else act=`<button class="btn big" data-a="reveal">${esc(t('reveal',p.n))}</button>`;
  const calls=S.cfg.call?`<div class="zone${S.ready?' shut':''}"><p class="zl">${esc(t('zone'))} – ${esc(S.ready?t('zoneShut'):t('zoneOpen'))}</p><div class="calls"><button class="call" data-a="uno"><b>Oh!</b><span>${esc(t('callSmall'))}</span></button></div></div>`:'';
  const st=S.called?`<p class="gotit">${esc(t('called'))}</p>`:S.laughed?`<p class="miss">${esc(t('missed'))}</p>`:'';
@@ -1156,12 +1159,12 @@ function rPlay(){const P=S.players,p=me();
  else if(S.drew!=null)info=esc(S.dn?(S.dfit?t('drewFits',S.dn):S.drew>0?t('drewOther',S.dn):t('drewNo',S.dn)):t('deckEmpty'));
  if(S.took)info=esc(S.tookKind==='hand'?t('newHand',p.h.length):t('tookNew',(S.newIds||[]).length));
  const owe=(S.pen&&S.pen[S.cur])||0;
- const pend=owe?`<div class="pend">${esc(t('owe',owe))}</div>`:S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:'';
+ const pend=owe?`<div class="pend">${esc(t('owe',owe))}</div>`:S.pend?`<div class="pend">${esc(t(canCounter()?'pendOpen':'pendOnly',S.pend))}</div>`:'';
  const lay=`<button class="btn" data-a="lay"${S.sel?'':' disabled'}>${esc(t('lay'))}</button>`;
  let acts;
  if(owe)acts=`<button class="btn warn" data-a="pen">${esc(t('btnPen',owe))}</button>`;
  else if(S.took)acts=S.tookKind==='hand'?`<button class="btn" data-a="endtake">${esc(t('goOn'))}</button>`:'';
- else if(S.pend)acts=`<button class="btn warn" data-a="take">${esc(t('btnTake',S.pend))}</button>${lay}`;
+ else if(S.pend)acts=`<button class="btn warn" data-a="take">${esc(t('btnTake',S.pend))}</button>${canCounter()?lay:''}`;
  else if(S.drew!=null)acts=S.drew>0?`<button class="btn ghost" data-a="pass">${esc(t('keep'))}</button>${lay}`:`<button class="btn" data-a="pass">${esc(t('endTurn'))}</button>`;
  else acts=`<button class="btn ghost" data-a="draw">${esc(t('draw'))}</button>${lay}`;
  const colorsBar=`<div class="colors">${COLS.map(c=>`<button class="k-${c}" data-a="col" data-c="${c}"><span>${cfg.cvd?mark(c,'#f1e7d3','#1d1d1b'):''}${esc(colName(c))}</span><small>${esc(t('onHand',p.h.filter(x=>x.c===c).length))}</small></button>`).join('')}</div>`;
@@ -1284,7 +1287,7 @@ app.addEventListener('input',e=>{const x=e.target;if(!x.id)return;if(x.id.starts
  else if(x.id==='jc'){NET.code=x.value.toUpperCase()}
  else if(x.id.startsWith('jn')){NET.myNames[+x.id.slice(2)]=x.value}});
 app.addEventListener('change',e=>{const x=e.target;
- if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd'||x.id==='t-iTick')render();if(x.id==='t-speech'&&!x.checked){try{speechSynthesis.cancel()}catch(e){}}}
+ if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd'||x.id==='t-iTick'||x.id==='t-noBlack'||x.id==='t-stack')render();if(x.id==='t-speech'&&!x.checked){try{speechSynthesis.cancel()}catch(e){}}}
  else if(x.id==='st'){cfg.start=+x.value;save()}
  else if(x.id==='tm'){cfg.timer=+x.value;save()}
  else if(x.id==='pn'){cfg.penN=+x.value;save()}
