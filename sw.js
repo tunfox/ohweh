@@ -2,9 +2,10 @@
 // Spielseite: online immer frisch. Übrige Dateien: sofort aus dem Speicher, Aktualisierung im Hintergrund.
 // Bei Änderungen an der Spielversion VERSION hochzählen.
 // Nur Caches mit Präfix ohweh- anfassen: Die alte Adresse /Ohno/ liegt auf derselben Domain und teilt sich den Speicher.
-const VERSION = 'ohweh-v44';
+const VERSION = 'ohweh-v45';
 const CORE = ['./', './index.html', './manifest.webmanifest',
-  './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png'];
+  './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png',
+  './qrscan.js'];  // QR-Leser für „Ohne Internet koppeln“ – muss offline da sein
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)));

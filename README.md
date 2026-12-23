@@ -16,6 +16,8 @@ Ein Gerät ist der **Tisch** (z. B. ein iPad): Es zeigt Zieh- und Ablagestapel, 
 Die Verbindung läuft direkt zwischen den Geräten (WebRTC), vermittelt über den kostenlosen PeerJS-Dienst – dafür braucht jedes Gerät beim Verbinden kurz Internet (z. B. über den Hotspot des Tisch-Geräts).
 **Kein Gast-WLAN:** Gast- und Hotel-WLANs trennen die Geräte meist voneinander (Client-Isolation), dann kommt keine Verbindung zustande. Stattdessen Heim-WLAN, mobile Daten oder den Hotspot des Tisch-Geräts nutzen.
 
+**Ohne Internet koppeln (Beta):** Für Funkloch, Flugmodus oder Ausland ohne Daten. Im Reiter „Mehrere Geräte“ den Schalter „Ohne Internet koppeln“ einschalten. Das neue Handy zeigt einen QR-Code, der Tisch scannt ihn und zeigt einen Antwort-Code, den das Handy scannt. Jedes schon verbundene Handy kann weitere Handys koppeln („Weiteres Handy verbinden“). Voraussetzungen: alle im selben WLAN oder im Hotspot des Tisch-Geräts, Kamera auf beiden Geräten, OhWeh vorher einmal online geöffnet. Technisch: WebRTC direkt im lokalen Netz, die Verbindungsdaten laufen per QR-Code statt über einen Server.
+
 ## Anleitung und Vergleich
 
 Spielanleitung mit FAQ: [Deutsch](https://tunfox.github.io/ohweh/anleitung/) · [English](https://tunfox.github.io/ohweh/en/how-to-play/) · [Español](https://tunfox.github.io/ohweh/es/como-jugar/) · [Français](https://tunfox.github.io/ohweh/fr/regles/)
@@ -35,4 +37,4 @@ Teilen und Bearbeiten erlaubt, auch kommerziell, wenn „tunfox“ genannt, die 
 
 Namensnennung bitte so: **„OhWeh von tunfox, CC BY 4.0“** mit Link zur Lizenz.
 
-Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License 1.1, geladen über Google Fonts) sowie die Bibliotheken qrcode-generator (© 2009 Kazuhiko Arase, MIT-Lizenz, im Spiel eingebettet, Lizenztext im Quelltext) und PeerJS (MIT-Lizenz, nur im Mehrgeräte-Modus aus dem Netz geladen).
+Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License 1.1, geladen über Google Fonts) sowie die Bibliotheken qrcode-generator (© 2009 Kazuhiko Arase, MIT-Lizenz, im Spiel eingebettet, Lizenztext im Quelltext), jsQR (© Cosmo Wolfe, Apache-2.0, in `qrscan.js`, nur für die Offline-Kopplung) und PeerJS (MIT-Lizenz, nur im Mehrgeräte-Modus aus dem Netz geladen).

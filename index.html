@@ -174,6 +174,12 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .lobby h1 span{font-size:.5em;color:var(--mut);font-weight:600}
 .qrbox{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center}
 .qr{background:#fff;border-radius:12px;padding:8px;aspect-ratio:1;display:grid;place-items:center;color:#111;font-size:14px;text-align:center}.qr svg{width:100%;height:auto;display:block}
+ #pair{position:fixed;inset:0;z-index:60;background:#0d0912;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}#pair.on{display:flex}
+#pair .pbox{max-width:420px;width:100%;text-align:center;color:#fbf7ee}#pair h2{font-size:19px;line-height:1.35;margin:0 0 12px}
+#pair .pqr{background:#fff;border-radius:14px;padding:10px;width:min(340px,86vw);margin:0 auto 14px}#pair .pqr svg{width:100%;height:auto;display:block}
+#pair .pscan video{width:min(320px,82vw);aspect-ratio:1;object-fit:cover;border-radius:14px;background:#000;display:block;margin:0 auto 10px}
+#pair .btn{width:100%;margin-top:10px}
+.lostbar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#e8442f26;border:1px solid #e8442f66;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}.lostbar .btn{min-height:38px;padding:6px 14px;font-size:15px}
 .hbst{font-size:14px;color:var(--mut);margin:4px 0 8px}.hbst::before{content:'○ '}.hbst.on{color:#7fd18b}.hbst.on::before{content:'● '}
 .bigcode{font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:.14em;margin:4px 0;color:var(--acc)}.glink.small{font-size:13px;margin:0}
 .devs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.devs li{padding:10px 14px;border-radius:12px;background:#ffffff10}.devs li.off{opacity:.5}.devs li small{margin-left:8px;color:var(--mut)}.devs li.empty{color:var(--mut)}
@@ -331,6 +337,7 @@ de:{
  stats:'Anonyme Zählung von Aufrufen und Spielstarts mit GoatCounter – ohne IP-Adressen oder andere persönliche Daten.',
  howto:'Spielanleitung & FAQ',compare:'Vergleich',
  licSub:'Teilen und Verändern erlaubt, auch kommerziell – mit Nennung von „tunfox“ und der Lizenz. Schriften: Jost, Outfit, Bowlby One (SIL Open Font License).',
+ qrPair:['Ohne Internet koppeln (Beta)','Für Funkloch und Flugmodus: Geräte per QR-Code direkt verbinden. Alle im selben WLAN oder im Hotspot des Tisch-Geräts, OhWeh muss auf jedem Gerät schon einmal geöffnet worden sein.'],qrH:'Ohne Internet (Beta)',qrSteps:['Neues Handy: OhWeh öffnen → Mehrere Geräte → „Ohne Internet koppeln“ an → Beitreten.','Hier „Handy hinzufügen“ tippen und den Code auf dem Handy scannen.','Das Handy scannt dann den Antwort-Code von hier – fertig.'],qrTip:'Tipp: Jedes schon verbundene Handy kann weitere Handys koppeln – dort „Weiteres Handy verbinden“.',qrNeed:'Alle Geräte im selben WLAN oder im Hotspot des Tisch-Geräts. Internet ist nicht nötig.',qrAdd:'Handy hinzufügen',qrBroker:'Weiteres Handy verbinden',qrStart:'Koppeln starten',qrShow:'Schritt 1: Zeig diesen Code dem Tisch – oder einem Handy, das schon verbunden ist.',qrScanAns:'Schritt 2: Antwort scannen',qrScanOffer:'Code des neuen Handys scannen',qrAnswer:'Jetzt scannt das neue Handy diesen Code.',qrWait:'Der Tisch antwortet …',qrConn:'Verbinde …',qrFail:'Keine Verbindung. Sind beide Geräte im selben WLAN oder Hotspot? Bitte nochmal koppeln.',qrNoCam:'Keine Kamera verfügbar – bitte Kamerazugriff für OhWeh erlauben.',qrAim:'Code ins Bild halten …',qrDone:'Fertig',qrCancel:'Abbrechen',qrLabel:'Ohne Internet verbunden',
  share:'Spiel teilen',shareT:'OhWeh teilen',shareP:'Mit der Handykamera scannen – das Spiel öffnet sich sofort im Browser. Kostenlos, ohne App und ohne Anmeldung.',shareSend:'Link teilen',shareCopy:'Link kopieren',shareDone:'Kopiert ✓',shareText:'OhWeh – das Kartenspiel für ein Handy. Einfach im Browser öffnen:',
  install:'Auf den Home-Bildschirm',instTitle:'OhWeh als App speichern',instFrame:'Aus dem Claude-Fenster heraus geht das nicht. Öffne das Spiel direkt im Browser:',instIOS:['In Safari unten auf Teilen tippen (Quadrat mit Pfeil)','„Zum Home-Bildschirm“ wählen','Oben rechts „Hinzufügen“ tippen'],instOther:'Im Browsermenü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instOffline:'Danach startet OhWeh wie eine App – auch ohne Internet.',
  multiH:'Mehrere Geräte',multiSub:'Ein Gerät ist der Tisch (z. B. iPad mit Hotspot), alle anderen spielen mit ihrem Handy – iPhone und Android gemischt. Bis zu 8 Spieler, auch mehrere pro Handy.',multiFrame:'Im Claude-Fenster nicht möglich – öffne das Spiel direkt:',openTable:'Tisch eröffnen',joinTable:'Am Tisch mitspielen',code:'Raumcode',joinHint:'Mit der Handy-Kamera scannen oder den Code eingeben',devices:'Geräte',noDevices:'Noch niemand verbunden …',offline:'getrennt',startGame:'Spiel starten',waitStart:'Verbunden. Warte, bis der Tisch das Spiel startet …',whoHere:'Wer spielt an diesem Handy?',addPlayer:'+ Weiterer Spieler an diesem Handy',join:'Beitreten',tableOpening:'Tisch wird eröffnet …',tableOpen:'Tisch offen',tableRe:'Netz kurz weg – laufendes Spiel geht weiter, verbinde neu …',connecting:'Verbinde …',connFail:'Keine Verbindung. Code prüfen. Gast- und Hotel-WLANs trennen Geräte oft voneinander – dann Heim-WLAN, mobile Daten oder den Hotspot des Tisch-Geräts nutzen.',isTurn:n=>`${n} ist dran`,chooses:n=>`${n} wählt eine Farbe …`,choosesSwap:n=>`${n} wählt, mit wem getauscht wird …`,soon:n=>`Gleich bist du dran, ${n}`,tableLabel:'Tisch',seatsFull:'Der Tisch ist voll (maximal 8 Spieler).',started:'Das Spiel läuft schon ohne dieses Gerät.',leave:'Verlassen',waitTable:'Der Tisch entscheidet, wie es weitergeht.',lost:'Verbindung zum Tisch unterbrochen.',offTurn:n=>`${n} ist nicht verbunden.`,botTake:'Bot übernimmt',endedT:'Spiel beendet',endedP:'Der Tisch hat das Spiel beendet.',reconnect:'Neu verbinden',needNet:'Alle Geräte ins selbe WLAN oder den Hotspot des Tisch-Geräts – kein Gast-WLAN, das trennt die Geräte voneinander. Für den Verbindungsaufbau ist kurz Internet nötig. Im Zug oder bei wackligem Netz läuft es über den Hotspot des Tisch-Geräts am stabilsten.',
@@ -380,6 +387,7 @@ en:{
  stats:'Anonymous count of visits and game starts via GoatCounter – no IP addresses or other personal data stored.',
  howto:'Rules & FAQ',compare:'Comparison',
  licSub:'You may share and adapt it, even commercially – credit “tunfox” and link the licence. Fonts: Jost, Outfit, Bowlby One (SIL Open Font License).',
+ qrPair:['Pair without internet (beta)','For dead zones and flight mode: connect devices directly by QR code. All on the same Wi-Fi or the table device’s hotspot, and OhWeh must have been opened once on every device.'],qrH:'Without internet (beta)',qrSteps:['New phone: open OhWeh → Several devices → turn on “Pair without internet” → Join.','Tap “Add phone” here and scan the code on that phone.','The phone then scans the answer code from here – done.'],qrTip:'Tip: any phone that is already connected can pair more phones – there, tap “Connect another phone”.',qrNeed:'All devices on the same Wi-Fi or the table device’s hotspot. No internet needed.',qrAdd:'Add phone',qrBroker:'Connect another phone',qrStart:'Start pairing',qrShow:'Step 1: Show this code to the table – or to a phone that is already connected.',qrScanAns:'Step 2: Scan the answer',qrScanOffer:'Scan the new phone’s code',qrAnswer:'Now the new phone scans this code.',qrWait:'The table is answering …',qrConn:'Connecting …',qrFail:'No connection. Are both devices on the same Wi-Fi or hotspot? Please pair again.',qrNoCam:'No camera available – please allow camera access for OhWeh.',qrAim:'Hold the code in view …',qrDone:'Done',qrCancel:'Cancel',qrLabel:'Connected without internet',
  share:'Share game',shareT:'Share OhWeh',shareP:'Scan with the phone camera – the game opens right away in the browser. Free, no app, no sign-up.',shareSend:'Share link',shareCopy:'Copy link',shareDone:'Copied ✓',shareText:'OhWeh – the card game for one phone. Just open it in the browser:',
  install:'Add to Home Screen',instTitle:'Save OhWeh as an app',instFrame:'This doesn’t work inside the Claude window. Open the game directly in your browser:',instIOS:['In Safari, tap Share at the bottom (square with arrow)','Choose “Add to Home Screen”','Tap “Add” in the top right'],instOther:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',instOffline:'After that OhWeh starts like an app – even offline.',
  multiH:'Several devices',multiSub:'One device is the table (e.g. an iPad with hotspot), everyone else plays on their phone – iPhone and Android mixed. Up to 8 players, several per phone possible.',multiFrame:'Not possible inside Claude – open the game directly:',openTable:'Open table',joinTable:'Join a table',code:'Room code',joinHint:'Scan with your phone camera or enter the code',devices:'Devices',noDevices:'Nobody connected yet …',offline:'disconnected',startGame:'Start game',waitStart:'Connected. Waiting for the table to start …',whoHere:'Who is playing on this phone?',addPlayer:'+ Another player on this phone',join:'Join',tableOpening:'Opening the table …',tableOpen:'Table open',tableRe:'Network briefly gone – the game goes on, reconnecting …',connecting:'Connecting …',connFail:'No connection. Check the code. Guest and hotel Wi-Fi often keep devices apart – use home Wi-Fi, mobile data or the table device’s hotspot instead.',isTurn:n=>`${n}'s turn`,chooses:n=>`${n} is picking a colour …`,choosesSwap:n=>`${n} is choosing who to swap with …`,soon:n=>`You're up next, ${n}`,tableLabel:'Table',seatsFull:'The table is full (max. 8 players).',started:'The game already started without this device.',leave:'Leave',waitTable:'The table decides what happens next.',lost:'Connection to the table lost.',offTurn:n=>`${n} is not connected.`,botTake:'Let a bot take over',endedT:'Game over',endedP:'The table has ended the game.',reconnect:'Reconnect',needNet:'Put all devices on the same Wi-Fi or the table device’s hotspot – not a guest Wi-Fi, which keeps devices apart. Connecting needs internet briefly. On a train or with patchy signal, the table device’s hotspot is the most stable option.',
@@ -429,6 +437,7 @@ es:{
  stats:'Recuento anónimo de visitas y partidas con GoatCounter, sin guardar direcciones IP ni otros datos personales.',
  howto:'Reglas y FAQ',compare:'Comparativa',
  licSub:'Puedes compartirlo y adaptarlo, incluso con fines comerciales, citando a «tunfox» y la licencia. Fuentes: Jost, Outfit, Bowlby One (SIL Open Font License).',
+ qrPair:['Emparejar sin internet (beta)','Para zonas sin cobertura y modo avión: conecta dispositivos directamente con un código QR. Todos en la misma wifi o en el punto de acceso de la mesa, y OhWeh abierto al menos una vez en cada dispositivo.'],qrH:'Sin internet (beta)',qrSteps:['Móvil nuevo: abre OhWeh → Varios dispositivos → activa «Emparejar sin internet» → Unirse.','Pulsa aquí «Añadir móvil» y escanea el código de ese móvil.','Después, el móvil escanea el código de respuesta de aquí. Listo.'],qrTip:'Consejo: cualquier móvil ya conectado puede emparejar a otros: allí, «Conectar otro móvil».',qrNeed:'Todos los dispositivos en la misma wifi o en el punto de acceso de la mesa. No hace falta internet.',qrAdd:'Añadir móvil',qrBroker:'Conectar otro móvil',qrStart:'Empezar a emparejar',qrShow:'Paso 1: Enseña este código a la mesa o a un móvil que ya esté conectado.',qrScanAns:'Paso 2: Escanear la respuesta',qrScanOffer:'Escanear el código del móvil nuevo',qrAnswer:'Ahora el móvil nuevo escanea este código.',qrWait:'La mesa está respondiendo …',qrConn:'Conectando …',qrFail:'Sin conexión. ¿Están ambos en la misma wifi o punto de acceso? Vuelve a emparejar.',qrNoCam:'No hay cámara disponible: permite el acceso a la cámara para OhWeh.',qrAim:'Enfoca el código …',qrDone:'Listo',qrCancel:'Cancelar',qrLabel:'Conectado sin internet',
  share:'Compartir juego',shareT:'Compartir OhWeh',shareP:'Escanea con la cámara del móvil: el juego se abre al momento en el navegador. Gratis, sin app y sin registro.',shareSend:'Compartir enlace',shareCopy:'Copiar enlace',shareDone:'Copiado ✓',shareText:'OhWeh, el juego de cartas para un solo móvil. Ábrelo en el navegador:',
  install:'Añadir a pantalla de inicio',instTitle:'Guardar OhWeh como app',instFrame:'Desde la ventana de Claude no funciona. Abre el juego directamente en el navegador:',instIOS:['En Safari, toca Compartir abajo (cuadrado con flecha)','Elige «Añadir a pantalla de inicio»','Toca «Añadir» arriba a la derecha'],instOther:'En el menú del navegador (⋮) elige «Instalar aplicación» o «Añadir a pantalla de inicio».',instOffline:'Después OhWeh se abre como una app, incluso sin internet.',
  multiH:'Varios dispositivos',multiSub:'Un dispositivo es la mesa (p. ej. un iPad con punto de acceso), los demás juegan con su móvil, iPhone y Android mezclados. Hasta 8 jugadores, también varios por móvil.',multiFrame:'No es posible dentro de Claude; abre el juego directamente:',openTable:'Abrir mesa',joinTable:'Unirse a una mesa',code:'Código',joinHint:'Escanéalo con la cámara del móvil o escribe el código',devices:'Dispositivos',noDevices:'Aún no hay nadie conectado …',offline:'desconectado',startGame:'Empezar',waitStart:'Conectado. Esperando a que la mesa empiece …',whoHere:'¿Quién juega en este móvil?',addPlayer:'+ Otro jugador en este móvil',join:'Unirse',tableOpening:'Abriendo la mesa …',tableOpen:'Mesa abierta',tableRe:'Sin red un momento: la partida sigue, reconectando …',connecting:'Conectando …',connFail:'Sin conexión. Revisa el código. Las wifis de invitados y de hotel suelen aislar los dispositivos: usa la wifi de casa, datos móviles o el punto de acceso de la mesa.',isTurn:n=>`Le toca a ${n}`,chooses:n=>`${n} está eligiendo color …`,choosesSwap:n=>`${n} elige con quién cambiar …`,soon:n=>`Enseguida te toca, ${n}`,tableLabel:'Mesa',seatsFull:'La mesa está llena (máx. 8 jugadores).',started:'La partida ya empezó sin este dispositivo.',leave:'Salir',waitTable:'La mesa decide cómo seguir.',lost:'Se perdió la conexión con la mesa.',offTurn:n=>`${n} no está conectado.`,botTake:'Que juegue un bot',endedT:'Partida terminada',endedP:'La mesa ha terminado la partida.',reconnect:'Reconectar',needNet:'Pon todos los dispositivos en la misma wifi o en el punto de acceso de la mesa, no en una wifi de invitados, que aísla los dispositivos. Para conectarse hace falta internet un momento. En el tren o con mala cobertura, lo más estable es el punto de acceso del dispositivo mesa.',
@@ -478,6 +487,7 @@ fr:{
  stats:'Comptage anonyme des visites et des parties avec GoatCounter, sans adresse IP ni autre donnée personnelle.',
  howto:'Règles et FAQ',compare:'Comparatif',
  licSub:'Partage et adaptation autorisés, même commercialement – en citant « tunfox » et la licence. Polices : Jost, Outfit, Bowlby One (SIL Open Font License).',
+ qrPair:['Associer sans internet (bêta)','Pour les zones blanches et le mode avion : relier les appareils directement par QR code. Tous sur le même Wi-Fi ou le partage de connexion de la table, et OhWeh ouvert au moins une fois sur chaque appareil.'],qrH:'Sans internet (bêta)',qrSteps:['Nouveau téléphone : ouvrir OhWeh → Plusieurs appareils → activer « Associer sans internet » → Rejoindre.','Ici, touche « Ajouter un téléphone » et scanne le code de ce téléphone.','Le téléphone scanne ensuite le code réponse d’ici – c’est tout.'],qrTip:'Astuce : tout téléphone déjà connecté peut en associer d’autres – là-bas, « Connecter un autre téléphone ».',qrNeed:'Tous les appareils sur le même Wi-Fi ou le partage de connexion de la table. Pas besoin d’internet.',qrAdd:'Ajouter un téléphone',qrBroker:'Connecter un autre téléphone',qrStart:'Lancer l’association',qrShow:'Étape 1 : montre ce code à la table – ou à un téléphone déjà connecté.',qrScanAns:'Étape 2 : scanner la réponse',qrScanOffer:'Scanner le code du nouveau téléphone',qrAnswer:'Maintenant, le nouveau téléphone scanne ce code.',qrWait:'La table répond …',qrConn:'Connexion …',qrFail:'Pas de connexion. Les deux appareils sont-ils sur le même Wi-Fi ou partage de connexion ? Associe à nouveau.',qrNoCam:'Pas de caméra disponible – autorise l’accès à la caméra pour OhWeh.',qrAim:'Place le code dans le cadre …',qrDone:'Terminé',qrCancel:'Annuler',qrLabel:'Connecté sans internet',
  share:'Partager le jeu',shareT:'Partager OhWeh',shareP:'Scanne avec l’appareil photo du téléphone : le jeu s’ouvre aussitôt dans le navigateur. Gratuit, sans appli ni inscription.',shareSend:'Partager le lien',shareCopy:'Copier le lien',shareDone:'Copié ✓',shareText:'OhWeh – le jeu de cartes sur un seul téléphone. À ouvrir dans le navigateur :',
  install:'Sur l’écran d’accueil',instTitle:'Enregistrer OhWeh comme app',instFrame:'Impossible depuis la fenêtre Claude. Ouvre le jeu directement dans le navigateur :',instIOS:['Dans Safari, touche Partager en bas (carré avec flèche)','Choisis « Sur l’écran d’accueil »','Touche « Ajouter » en haut à droite'],instOther:'Dans le menu du navigateur (⋮), choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',instOffline:'Ensuite OhWeh s’ouvre comme une app – même hors ligne.',
  multiH:'Plusieurs appareils',multiSub:'Un appareil sert de table (p. ex. un iPad en partage de connexion), les autres jouent sur leur téléphone – iPhone et Android mélangés. Jusqu’à 8 joueurs, plusieurs par téléphone possible.',multiFrame:'Impossible dans Claude – ouvre le jeu directement :',openTable:'Ouvrir la table',joinTable:'Rejoindre une table',code:'Code',joinHint:'Scanne avec l’appareil photo ou saisis le code',devices:'Appareils',noDevices:'Personne n’est encore connecté …',offline:'déconnecté',startGame:'Commencer',waitStart:'Connecté. En attente du lancement par la table …',whoHere:'Qui joue sur ce téléphone ?',addPlayer:'+ Un autre joueur sur ce téléphone',join:'Rejoindre',tableOpening:'Ouverture de la table …',tableOpen:'Table ouverte',tableRe:'Réseau coupé un instant – la partie continue, reconnexion …',connecting:'Connexion …',connFail:'Pas de connexion. Vérifie le code. Les Wi-Fi invités et d’hôtel isolent souvent les appareils : utilise le Wi-Fi de la maison, les données mobiles ou le partage de connexion de la table.',isTurn:n=>`À ${n} de jouer`,chooses:n=>`${n} choisit une couleur …`,choosesSwap:n=>`${n} choisit avec qui échanger …`,soon:n=>`C’est bientôt à toi, ${n}`,tableLabel:'Table',seatsFull:'La table est complète (8 joueurs max.).',started:'La partie a déjà commencé sans cet appareil.',leave:'Quitter',waitTable:'La table décide de la suite.',lost:'Connexion à la table perdue.',offTurn:n=>`${n} n’est pas connecté.`,botTake:'Un bot prend le relais',endedT:'Partie terminée',endedP:'La table a mis fin à la partie.',reconnect:'Se reconnecter',needNet:'Mets tous les appareils sur le même Wi-Fi ou le partage de connexion de la table – pas sur un Wi-Fi invité, qui isole les appareils. La connexion demande brièvement internet. Dans le train ou avec un réseau instable, le partage de connexion de la table est le plus stable.',
@@ -569,8 +579,76 @@ function viewFor(dev){const v=JSON.parse(JSON.stringify(S));
 function broadcast(){if(NET.role!=='host')return;
  if(S.phase==='lobby'){const m={t:'lobby',code:NET.code,devs:NET.devs.map(d=>({names:d.names,on:d.on})),bots:NET.bots};NET.devs.forEach(d=>sendTo(d,m));return}
  if(!S.players)return;NET.devs.forEach(d=>sendTo(d,{t:'state',s:viewFor(d.id)}))}
-function hostOpen(){NET.role='host';NET.devs=[];NET.bots=0;NET.err='';NET.qr='';NET.open=false;NET.everOpen=false;S={phase:'lobby',cfg};render();
+function hostOpen(){if(cfg.qrPair){NET.role='host';NET.mode='qr';NET.devs=[];NET.bots=0;NET.err='';NET.code='';NET.open=false;S={phase:'lobby',cfg};render();return}
+ NET.mode='';NET.role='host';NET.devs=[];NET.bots=0;NET.err='';NET.qr='';NET.open=false;NET.everOpen=false;S={phase:'lobby',cfg};render();
  loadScript(PEERJS,'Peer').then(openPeer).catch(()=>{NET.err=t('connFail');render()})}
+/* ===== Ohne Internet koppeln (Beta): WebRTC direkt, Verbindungsdaten per QR-Code statt über den Vermittlungsserver =====
+ Format: OW1|O oder A|ice-ufrag|ice-pwd|Fingerabdruck (Base64)|DTLS-Rolle|Kandidaten "Adresse Port" kommagetrennt */
+function packSDP(desc){const L=desc.sdp.split(/\r?\n/),g=k=>{const l=L.find(x=>x.startsWith('a='+k+':'));return l?l.slice(k.length+3).trim():''};
+ const fp=g('fingerprint').split(' ')[1].split(':').map(h=>parseInt(h,16));
+ const cs=[...new Set(L.filter(l=>l.startsWith('a=candidate:')).map(l=>l.slice(12).split(' ')).filter(p=>(p[2]||'').toLowerCase()==='udp'&&p[7]==='host').map(p=>p[4]+' '+p[5]))];
+ const role={actpass:'x',active:'a',passive:'p'}[g('setup')]||'x';
+ return ['OW1',desc.type==='offer'?'O':'A',g('ice-ufrag'),g('ice-pwd'),btoa(String.fromCharCode(...fp)),role,cs.join(',')].join('|')}
+function unpackSDP(str){const f=String(str||'').split('|');if(f[0]!=='OW1'||f.length<7)throw new Error('kein OhWeh-Code');
+ const type=f[1]==='O'?'offer':'answer',fp=[...atob(f[4])].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0').toUpperCase()).join(':');
+ const cand=(f[6]?f[6].split(','):[]).map((c,i)=>{const [ip,port]=c.split(' ');return `a=candidate:${i+1} 1 udp ${2122260223-i} ${ip} ${port} typ host`});
+ const sdp=['v=0','o=- 4611731400430051336 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0','a=msid-semantic: WMS','m=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0',...cand,
+  'a=ice-ufrag:'+f[2],'a=ice-pwd:'+f[3],'a=fingerprint:sha-256 '+fp,'a=setup:'+({x:'actpass',a:'active',p:'passive'}[f[5]]||'actpass'),'a=mid:0','a=sctp-port:5000','a=max-message-size:262144',''].join('\r\n');
+ return {type,sdp}}
+const iceDone=pc=>new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const tm=setTimeout(ok,3000);
+ pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(tm);ok()}})});
+// Datenkanal im selben Gewand wie eine PeerJS-Verbindung (on/send/close/open), damit Tisch und Handy denselben Code nutzen
+function wrapDC(dc,pc){const h={},c={open:dc.readyState==='open',on(e,f){(h[e]=h[e]||[]).push(f)},
+ send(m){if(dc.readyState==='open')dc.send(JSON.stringify(m))},close(){try{dc.close()}catch(e){}try{pc.close()}catch(e){}}};let shut=false;
+ const emit=(e,x)=>(h[e]||[]).forEach(f=>{try{f(x)}catch(err){}}),bye=()=>{if(shut)return;shut=true;c.open=false;emit('close')};
+ dc.onopen=()=>{c.open=true;emit('open')};dc.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}emit('data',m)};dc.onclose=bye;
+ pc.addEventListener('connectionstatechange',()=>{if(['failed','closed'].includes(pc.connectionState))bye()});return c}
+// Tisch: Code eines neuen Handys annehmen und Antwort-Code erzeugen (direkt gescannt oder über ein verbundenes Handy)
+async function hostAcceptOffer(str){const o=unpackSDP(str);if(o.type!=='offer')throw new Error('kein Angebot');
+ const pc=new RTCPeerConnection({iceServers:[]});pc.ondatachannel=e=>hostAttach(wrapDC(e.channel,pc));
+ await pc.setRemoteDescription(o);await pc.setLocalDescription(await pc.createAnswer());await iceDone(pc);return packSDP(pc.localDescription)}
+// Kamera und QR-Leser (BarcodeDetector, sonst jsQR aus qrscan.js – liegt im Offline-Speicher)
+async function camOn(){if(NET.cam&&NET.cam.active)return NET.cam;
+ NET.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});return NET.cam}
+function camOff(){try{NET.cam&&NET.cam.getTracks().forEach(x=>x.stop())}catch(e){}NET.cam=null}
+let SCAN=null;
+async function scanQR(onText){const box=document.querySelector('#pair .pscan');if(!box)return;const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;box.appendChild(v);
+ try{v.srcObject=await camOn();await v.play()}catch(e){box.innerHTML=`<p class="miss">${esc(D().qrNoCam)}</p>`;return}
+ let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+ if(!det)try{await loadScript('qrscan.js','jsQR')}catch(e){}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});const me={on:true};SCAN=me;
+ const tick=async()=>{if(!me.on||SCAN!==me)return;let txt='';
+  try{if(v.readyState>=2){if(det){const r=await det.detect(v);if(r[0])txt=r[0].rawValue}
+   else if(window.jsQR){const w=Math.min(640,v.videoWidth),hh=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=hh;cx.drawImage(v,0,0,w,hh);const r=jsQR(cx.getImageData(0,0,w,hh).data,w,hh,{inversionAttempts:'dontInvert'});if(r)txt=r.data}}}catch(e){}
+  if(txt.startsWith('OW1|')){me.on=false;vib(30);onText(txt);return}setTimeout(tick,160)};tick()}
+window.__scanInject=txt=>{if(SCAN&&SCAN.on&&SCAN.cb){SCAN.on=false;SCAN.cb(txt)}};// nur für Tests
+function pairUI(html){let el=document.getElementById('pair');if(!el){el=document.createElement('div');el.id='pair';document.body.appendChild(el);
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)pairAct(b.dataset.p)})}
+ if(SCAN)SCAN.on=false;if(!html){el.className='';el.innerHTML='';return}el.className='on';el.innerHTML=`<div class="pbox">${html}</div>`}
+const pairQR=str=>{try{const q=qrcode(0,'L');q.addData(str);q.make();return `<div class="pqr">${q.createSvgTag({cellSize:5,margin:2,scalable:true})}</div>`}catch(e){return ''}};
+function pairScan(title,cb){pairUI(`<h2>${esc(title)}</h2><div class="pscan"></div><p class="sub">${esc(D().qrAim)}</p><button class="btn ghost" data-p="cancel">${esc(D().qrCancel)}</button>`);
+ scanQR(cb).then(()=>{if(SCAN)SCAN.cb=cb})}
+function pairErr(msg){pairUI(`<p class="miss">${esc(msg)}</p><button class="btn ghost" data-p="cancel">${esc(D().qrCancel)}</button>`)}
+// Ablauf: Tisch fügt hinzu, verbundenes Handy vermittelt, neues Handy koppelt sich
+function qrHostAdd(){const d=D();pairScan(d.qrScanOffer,async txt=>{pairUI(`<p>${esc(d.qrConn)}</p>`);
+ try{const a=await hostAcceptOffer(txt);NET.pairWait=true;pairUI(`<h2>${esc(d.qrAnswer)}</h2>${pairQR(a)}<button class="btn ghost" data-p="cancel">${esc(d.qrDone)}</button>`)}catch(e){pairErr(d.qrFail)}})}
+function qrBroker(){const d=D();pairScan(d.qrScanOffer,txt=>{const id=Math.random().toString(36).slice(2,8);NET.sigId=id;pairUI(`<p>${esc(d.qrWait)}</p>`);
+ try{NET.conn.send({t:'sig',id,o:txt})}catch(e){pairErr(d.qrFail)}})}
+async function clientJoinQR(){const d=D();NET.myNames=NET.myNames.map(x=>x.trim()).filter(Boolean);if(!NET.myNames.length)NET.myNames=[t('player')+' 1'];
+ try{localStorage.setItem('ohno-mynames',JSON.stringify(NET.myNames))}catch(e){}
+ NET.role='client';NET.mode='qr';NET.status='connecting';NET.err='';render();pairUI(`<p>${esc(d.qrConn)}</p>`);
+ // Kamera zuerst: mit Kamerafreigabe geben Browser die echte Netzadresse heraus, das macht die Direktverbindung zuverlässiger
+ try{await camOn()}catch(e){}
+ try{const pc=new RTCPeerConnection({iceServers:[]}),conn=clientAttach(wrapDC(pc.createDataChannel('ow',{ordered:true}),pc));NET.qrPc=pc;
+  await pc.setLocalDescription(await pc.createOffer());await iceDone(pc);const off=packSDP(pc.localDescription);
+  pairUI(`<h2>${esc(d.qrShow)}</h2>${pairQR(off)}<button class="btn" data-p="scanans">${esc(d.qrScanAns)}</button><button class="btn ghost" data-p="cancel">${esc(d.qrCancel)}</button>`)}
+ catch(e){NET.status=S.players?'lost':'';pairErr(d.qrFail);render()}}
+function qrGotAnswer(txt){const d=D();pairUI(`<p>${esc(d.qrConn)}</p>`);
+ try{const a=unpackSDP(txt);if(a.type!=='answer')throw 0;NET.qrPc.setRemoteDescription(a).catch(()=>pairErr(d.qrFail));
+  clearTimeout(NET.qrT);NET.qrT=setTimeout(()=>{if(NET.status!=='ok'){NET.status=S.players?'lost':'';pairErr(d.qrFail);render()}},20000)}catch(e){pairErr(d.qrFail)}}
+function pairAct(p){const d=D();
+ if(p==='cancel'){pairUI('');camOff();NET.pairWait=false;if(NET.role==='client'&&NET.status==='connecting'){NET.status=S.players?'lost':'';render()}return}
+ if(p==='scanans')pairScan(d.qrScanAns,qrGotAnswer)}
 function mkQR(){try{const q=qrcode(0,'M');q.addData(joinUrl());q.make();NET.qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){NET.qr=''}}
 function openPeer(){NET.code=mkCode();mkQR();render();const peer=new Peer(peerId(NET.code));NET.peer=peer;
  peer.on('open',()=>{NET.open=true;NET.everOpen=true;NET.err='';render()});
@@ -580,7 +658,8 @@ function openPeer(){NET.code=mkCode();mkQR();render();const peer=new Peer(peerId
   if(NET.everOpen){NET.open=false;render();return}
   NET.err=t('connFail');render()});
  peer.on('disconnected',()=>{NET.open=false;render();hostReconnect()});
- peer.on('connection',conn=>{conn.on('data',m=>onHostMsg(conn,m));conn.on('close',()=>{const d=NET.devs.find(x=>x.conn===conn);if(d){d.on=false;render()}})})}
+ peer.on('connection',hostAttach)}
+function hostAttach(conn){conn.on('data',m=>onHostMsg(conn,m));conn.on('close',()=>{const d=NET.devs.find(x=>x.conn===conn);if(d){d.on=false;render()}})}
 function hostReconnect(){clearTimeout(NET.hrT);const p=NET.peer;if(NET.role!=='host'||!p||p.destroyed||!p.disconnected)return;
  try{p.reconnect()}catch(e){}NET.hrT=setTimeout(hostReconnect,4000)}
 // Herzschlag: Geräte melden sich alle 4 s; wer 13 s schweigt, gilt als weg (nur Geräte, die selbst Herzschlag senden)
@@ -589,13 +668,14 @@ setInterval(()=>{if(NET.role!=='host'||!NET.devs)return;const now=Date.now();let
 function onHostMsg(conn,m){if(!m||typeof m!=='object')return;
  const dv=conn.devId&&NET.devs.find(x=>x.id===conn.devId);if(dv&&dv.conn===conn){dv.seen=Date.now();if(m.t==='ping'){dv.hb=true;if(!dv.on){dv.on=true;unSub(dv.id);render()}}}
  if(m.t==='ping'){try{conn.send({t:'pong'})}catch(e){}return}
+ if(m.t==='sig'&&NET.mode==='qr'&&conn.devId){hostAcceptOffer(String(m.o||'')).then(a=>conn.send({t:'sigA',id:m.id,a}),()=>conn.send({t:'sigA',id:m.id,err:1}));return}
  if(m.t==='join'){const names=(Array.isArray(m.names)?m.names:[]).map(x=>String(x).replace(/\s+/g,' ').trim().slice(0,16)).filter(Boolean).slice(0,4);const id=String(m.dev||'').slice(0,20);
   let d=NET.devs.find(x=>x.id===id);
   if(!d){if(S.phase!=='lobby'){sendTo({conn},{t:'err',e:'started'});return}
    if(!names.length)return;if(seatCount()+names.length>8){sendTo({conn},{t:'err',e:'full'});return}
    d={id,names,conn,on:true,seen:Date.now()};NET.devs.push(d)}
   else{d.conn=conn;d.on=true;d.seen=Date.now();unSub(id);if(S.phase==='lobby'&&names.length&&seatCount()-d.names.length+names.length<=8)d.names=names}
-  conn.devId=id;render();return}
+  conn.devId=id;if(NET.pairWait){NET.pairWait=false;pairUI('');camOff()}render();return}
  if(m.t==='act'&&conn.devId)hostAct(conn.devId,m)}
 function hostAct(dev,m){if(!S.players||S.phase==='win'||S.paused)return;const p=S.players[S.cur];
  if(m.a==='uno'){if(S.chk&&S.players[S.chk.p].dev===dev)callUno();return}
@@ -621,27 +701,30 @@ function unSub(devId){if(!S.players)return;S.players.forEach((q,i)=>{if(q.dev===
 function hostStart(){const seats=[];NET.devs.forEach(d=>d.names.forEach(n=>seats.push({n,dev:d.id})));
  for(let k=0;k<NET.bots;k++)seats.push({n:'Bot '+(k+1),bot:true});
  if(seats.length<2)return;NET.seats=seats;newGame(seats)}
-function clientJoin(){NET.code=(NET.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');NET.myNames=NET.myNames.map(x=>x.trim()).filter(Boolean);if(!NET.myNames.length)NET.myNames=[t('player')+' 1'];
+function clientJoin(){if(NET.mode==='qr'||(cfg.qrPair&&NET.role!=='client')){clientJoinQR();return}
+ NET.code=(NET.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');NET.myNames=NET.myNames.map(x=>x.trim()).filter(Boolean);if(!NET.myNames.length)NET.myNames=[t('player')+' 1'];
  try{localStorage.setItem('ohno-mynames',JSON.stringify(NET.myNames))}catch(e){}
  if(NET.code.length<4){NET.err=t('connFail');render();return}
  NET.role='client';NET.status='connecting';NET.err='';render();
  loadScript(PEERJS,'Peer').then(()=>{try{NET.peer&&NET.peer.destroy()}catch(e){}const peer=new Peer();NET.peer=peer;
   const fail=()=>{if(NET.status!=='ok'){NET.status=S.players?'lost':'';NET.err=t('connFail');render()}};const to=setTimeout(fail,15000);
   peer.on('error',()=>{clearTimeout(to);fail()});
-  peer.on('open',()=>{const conn=peer.connect(peerId(NET.code),{reliable:true});NET.conn=conn;
-   conn.on('open',()=>{clearTimeout(to);NET.status='ok';NET.lastRx=Date.now();NET.reN=0;conn.send({t:'join',dev:NET.dev,names:NET.myNames});if(!S.players)S={phase:'cwait',cfg};render()});
-   conn.on('data',m=>{if(conn!==NET.conn)return;NET.lastRx=Date.now();onClientMsg(m)});
-   conn.on('close',()=>{if(NET.role!=='client'||conn!==NET.conn)return;NET.status='lost';render();autoRe()})})}).catch(()=>{NET.status=S.players?'lost':'';NET.err=t('connFail');render()})}
-function autoRe(){if(NET.reT)return;const go=()=>{NET.reT=null;if(NET.role!=='client'||NET.status!=='lost')return;
+  peer.on('open',()=>{const conn=clientAttach(peer.connect(peerId(NET.code),{reliable:true}));conn.on('open',()=>clearTimeout(to))})}).catch(()=>{NET.status=S.players?'lost':'';NET.err=t('connFail');render()})}
+function clientAttach(conn){NET.conn=conn;
+ conn.on('open',()=>{clearTimeout(NET.qrT);NET.status='ok';NET.lastRx=Date.now();NET.reN=0;conn.send({t:'join',dev:NET.dev,names:NET.myNames});if(!S.players)S={phase:'cwait',cfg};if(NET.mode==='qr'){pairUI('');camOff()}render()});
+ conn.on('data',m=>{if(conn!==NET.conn)return;NET.lastRx=Date.now();onClientMsg(m)});
+ conn.on('close',()=>{if(NET.role!=='client'||conn!==NET.conn)return;NET.status='lost';render();autoRe()});return conn}
+function autoRe(){if(NET.mode==='qr')return;if(NET.reT)return;const go=()=>{NET.reT=null;if(NET.role!=='client'||NET.status!=='lost')return;
  NET.reN=(NET.reN||0)+1;if(document.visibilityState==='visible')clientJoin();NET.reT=setTimeout(go,Math.min(10000,2000*NET.reN))};NET.reT=setTimeout(go,1500)}
 // Herzschlag zum Tisch; kommt 13 s nichts zurück, gilt die Verbindung als weg (nur wenn der Tisch Herzschlag kann)
 setInterval(()=>{if(NET.role!=='client'||NET.status!=='ok'||!NET.conn)return;
  try{NET.conn.send({t:'ping'})}catch(e){}
  if(NET.hbHost&&Date.now()-(NET.lastRx||0)>13000){const c=NET.conn;NET.conn=null;NET.status='lost';try{c.close()}catch(e){}render();autoRe()}},4000);
-addEventListener('online',()=>{if(NET.role==='client'&&NET.status==='lost'){clearTimeout(NET.reT);NET.reT=null;clientJoin()}
+addEventListener('online',()=>{if(NET.role==='client'&&NET.status==='lost'&&NET.mode!=='qr'){clearTimeout(NET.reT);NET.reT=null;clientJoin()}
  if(NET.role==='host')hostReconnect()});
 function onClientMsg(m){if(!m||typeof m!=='object')return;
  if(m.t==='pong'){NET.hbHost=true;return}
+ if(m.t==='sigA'){if(m.id!==NET.sigId)return;const d=D();if(m.err||!m.a){pairErr(d.qrFail);return}pairUI(`<h2>${esc(d.qrAnswer)}</h2>${pairQR(m.a)}<button class="btn ghost" data-p="cancel">${esc(d.qrDone)}</button>`);camOff();return}
  if(m.t==='end'){NET.role='local';try{NET.peer&&NET.peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;NET.status='';NET.lobby=null;
   S={phase:'setup',cfg,modal:{t:'ended'}};vib([80,60,80]);render();return}
  if(m.t==='lobby'){NET.lobby=m;if(!S.players)render();return}
@@ -660,7 +743,8 @@ function cleanState(s){try{if(!Array.isArray(s.disc)||!s.players.length)return f
 function sendAct(m){try{NET.conn&&NET.conn.open&&NET.conn.send(Object.assign({t:'act'},m))}catch(e){}}
 function hostEnd(){const peer=NET.peer;NET.devs.forEach(d=>sendTo(d,{t:'end'}));NET.peer=null;netLeave();
  setTimeout(()=>{try{peer&&peer.destroy()}catch(e){}},600)}
-function netLeave(){try{NET.peer&&NET.peer.destroy()}catch(e){}NET.role='local';NET.devs=[];NET.conn=null;NET.status='';S={phase:'setup',cfg}}
+function netLeave(){try{NET.peer&&NET.peer.destroy()}catch(e){}const old=NET.mode==='qr'?NET.devs.map(x=>x.conn).concat(NET.conn?[NET.conn]:[]):[];setTimeout(()=>old.forEach(c=>{try{c&&c.close()}catch(e){}}),700);
+ pairUI('');camOff();NET.role='local';NET.mode='';NET.devs=[];NET.conn=null;NET.status='';S={phase:'setup',cfg}}
 /* Installation als App: Android/Chrome über den Browser-Dialog, iPhone über Anleitung */
 let DP=null;
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -972,7 +1056,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v44';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v45';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -1092,7 +1176,7 @@ function rSetup(){const d=D();
   <div class="names">${names}</div></section>
 `;
  const multiBox=` <section class="box multi"><h2>${esc(d.multiH)}</h2><p class="sub">${esc(d.multiSub)}</p><ol class="steps">${d.multiSteps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-  ${inFrame?`<p class="sub">${esc(d.multiFrame)} <a class="glink" href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace('https://','')}</a></p>`:`<div class="row2" style="margin-top:8px"><button class="btn" data-a="mhost">${esc(d.openTable)}</button><button class="btn ghost" data-a="mjoin">${esc(d.joinTable)}</button></div>`}</section>
+  ${inFrame?`<p class="sub">${esc(d.multiFrame)} <a class="glink" href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace('https://','')}</a></p>`:`<div class="row2" style="margin-top:8px"><button class="btn" data-a="mhost">${esc(d.openTable)}</button><button class="btn ghost" data-a="mjoin">${esc(d.joinTable)}</button></div>${tgRow('qrPair',d.qrPair)}`}</section>
 <p class="sub note">${esc(d.settingsNote)}</p>`;
  const designBox=` <section class="box"><h2>${esc(d.design)}</h2><div class="themes">${['bauhaus','jung'].map(k=>{const old=cfg.theme;cfg.theme=k;const f=[{c:'r',v:'7'},{c:'w',v:'d4'},{c:'b',v:'rev'}].map(x=>card(x,'tp')).join('');cfg.theme=old;return `<button data-a="theme" data-t="${k}" class="${(cfg.theme||'bauhaus')===k?'on':''}" aria-pressed="${(cfg.theme||'bauhaus')===k}"><span class="tf">${f}</span><b>${esc(d.themes[k])}</b></button>`}).join('')}</div>${tgRow('cvd',d.cvd)}</section>
 `;
@@ -1119,24 +1203,25 @@ const colLabel=()=>`<span>${cfg.cvd?mark(S.color,'var(--cur)','#fff'):'<i class=
 function rLobby(){const d=D();
  const devs=NET.devs.map(x=>`<li class="${x.on?'':'off'}"><b>${x.names.map(esc).join(', ')}</b>${x.on?'':`<small>${esc(d.offline)}</small>`}</li>`).join('')||`<li class="empty">${esc(d.noDevices)}</li>`;
  return `<main class="setup lobby"><h1>OhWeh! <span>${esc(d.tableLabel)}</span></h1>
- <section class="box qrbox"><div class="qr">${NET.qr||`<p>${esc(NET.err||d.connecting)}</p>`}</div><div><p class="sub">${esc(d.joinHint)}</p><p class="hbst${NET.open?' on':''}">${esc(NET.err?NET.err:NET.open?d.tableOpen:NET.everOpen?d.tableRe:d.tableOpening)}</p><p class="bigcode">${esc(NET.code||'·····')}</p><p class="glink small">${NET.code?esc(joinUrl().replace('https://','')):''}</p></div></section>
+ ${NET.mode==='qr'?`<section class="box"><h2>${esc(d.qrH)}</h2><ol class="steps">${d.qrSteps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="sub">${esc(d.qrTip)}</p><button class="btn go" style="margin-top:10px" data-a="qadd">${esc(d.qrAdd)}</button></section>`:`<section class="box qrbox"><div class="qr">${NET.qr||`<p>${esc(NET.err||d.connecting)}</p>`}</div><div><p class="sub">${esc(d.joinHint)}</p><p class="hbst${NET.open?' on':''}">${esc(NET.err?NET.err:NET.open?d.tableOpen:NET.everOpen?d.tableRe:d.tableOpening)}</p><p class="bigcode">${esc(NET.code||'·····')}</p><p class="glink small">${NET.code?esc(joinUrl().replace('https://','')):''}</p></div></section>`}
  <section class="box"><h2>${esc(d.devices)} · ${seatCount()}/8 ${esc(d.players)}</h2><ul class="devs">${devs}</ul>
   <div class="step" style="margin-top:12px"><button data-a="bdec" aria-label="−">−</button><b>${NET.bots}</b><button data-a="binc" aria-label="+">+</button><span style="color:var(--mut)">Bots</span></div></section>
- <p class="sub" style="margin:14px 4px">${esc(d.needNet)}</p>
+ <p class="sub" style="margin:14px 4px">${esc(NET.mode==='qr'?d.qrNeed:d.needNet)}</p>
  <button class="btn go" data-a="mstart"${seatCount()<2?' disabled':''}>${esc(d.startGame)}</button>
  <button class="btn ghost go" style="margin-top:10px" data-a="mleave">${esc(d.leave)}</button></main>`}
 function rJoin(){const d=D();
  return `<main class="setup"><header class="hero"><h1>OhWeh!</h1><p>${esc(d.joinTable)}</p></header>
- <section class="box"><label class="fld">${esc(d.code)}<input type="text" id="jc" value="${esc(NET.code||'')}" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+ <section class="box">${cfg.qrPair?`<p class="sub"><b>${esc(d.qrH)}</b> – ${esc(d.qrNeed)}</p>`:`<label class="fld">${esc(d.code)}<input type="text" id="jc" value="${esc(NET.code||'')}" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>`}
   <h2 style="margin-top:14px">${esc(d.whoHere)}</h2><div class="names">${NET.myNames.map((n,i)=>`<input type="text" id="jn${i}" value="${esc(n)}" placeholder="${esc(d.player+' '+(i+1))}" maxlength="16" autocomplete="off">`).join('')}</div>
   ${NET.myNames.length<4?`<button class="btn ghost" style="margin-top:10px" data-a="jadd">${esc(d.addPlayer)}</button>`:''}
   ${NET.err?`<p class="miss">${esc(NET.err)}</p>`:''}</section>
- <button class="btn go" data-a="jgo"${NET.status==='connecting'?' disabled':''}>${esc(NET.status==='connecting'?d.connecting:d.join)}</button>
+ <button class="btn go" data-a="jgo"${NET.status==='connecting'?' disabled':''}>${esc(NET.status==='connecting'?d.connecting:cfg.qrPair?d.qrStart:d.join)}</button>
  <button class="btn ghost go" style="margin-top:10px" data-a="mleave">${esc(d.leave)}</button></main>`}
 function rClientLobby(){const d=D(),l=NET.lobby;
  return `<main class="setup"><header class="hero"><h1>OhWeh!</h1><p>${esc(NET.status==='lost'?d.lost:d.waitStart)}</p></header>
- <section class="box"><h2>${esc(d.code)} ${esc(NET.code)}</h2><ul class="devs">${l?l.devs.map(x=>`<li><b>${x.names.map(esc).join(', ')}</b></li>`).join('')+(l.bots?`<li>+ ${l.bots} Bots</li>`:''):''}</ul></section>
+ <section class="box"><h2>${NET.mode==='qr'?esc(d.qrLabel):esc(d.code)+' '+esc(NET.code)}</h2><ul class="devs">${l?l.devs.map(x=>`<li><b>${x.names.map(esc).join(', ')}</b></li>`).join('')+(l.bots?`<li>+ ${l.bots} Bots</li>`:''):''}</ul></section>
  ${NET.status==='lost'?`<button class="btn go" data-a="jgo">${esc(d.reconnect)}</button>`:''}
+ ${NET.mode==='qr'&&NET.status==='ok'?`<button class="btn ghost go" style="margin-top:10px" data-a="qbroker">${esc(d.qrBroker)}</button>`:''}
  <button class="btn ghost go" style="margin-top:10px" data-a="mleave">${esc(d.leave)}</button></main>`}
 // Tisch-Gerät: Stapel, Spieler mit Kartenzahl, wer dran ist
 function rTable(){const d=D(),P=S.players,p=me();
@@ -1197,7 +1282,7 @@ function rPlay(){const P=S.players,p=me();
  else acts=`<button class="btn ghost" data-a="draw">${esc(t('draw'))}</button>${lay}`;
  const colorsBar=`<div class="colors">${COLS.map(c=>`<button class="k-${c}" data-a="col" data-c="${c}"><span>${cfg.cvd?mark(c,'#f1e7d3','#1d1d1b'):''}${esc(colName(c))}</span><small>${esc(t('onHand',p.h.filter(x=>x.c===c).length))}</small></button>`).join('')}</div>`;
  return `<div class="play" style="--cur:var(--${S.color});--z:${zoomOf(p.n)}">
- <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><div class="chips">${chips}</div><button class="mbtn" data-a="menu">${esc(t('menu'))}</button></header>
+ <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><div class="chips">${chips}</div><button class="mbtn" data-a="menu">${esc(t('menu'))}</button></header>${NET.role==='client'&&NET.status==='lost'?`<div class="lostbar"><span>${esc(D().lost)}</span><button class="btn" data-a="jgo">${esc(D().reconnect)}</button></div>`:''}
  <section class="table">
   <div class="piles">
    <button class="drawp pile" data-a="${owe?'pen':'draw'}"${botv||choosing||(!owe&&(S.drew!=null||S.pend))?' disabled':''} aria-label="${esc(t('draw'))}">${back()}<span>${esc(t('inPile',S.draw.length))}</span></button>
@@ -1234,7 +1319,7 @@ function rModal(){const m=S.modal,d=D();
   <div class="row2" style="margin-top:0">${langSel()}${themeSel()}${toneSel()}${timerSel()}<label for="vc">${esc(d.voice)}<select id="vc">${voiceOpts()}</select></label></div>
   <h3>${esc(d.sound)}</h3>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}${IOS?tgRow('iTick',d.iTick):''}
   <h3>${esc(d.rules_h)}</h3>${tgRow('call',d.rules.call)}${tgRow('cvd',d.cvd)}
-  <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div><button class="btn ghost shm" data-a="share" data-from="menu">${SHARE_ICO}${esc(d.share)}</button><p class="diag" style="text-align:center;font-size:11px;color:var(--mut);margin:12px 0 0">${esc(hxDiag())}</p></div></div>`}
+  <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div><button class="btn ghost shm" data-a="share" data-from="menu">${SHARE_ICO}${esc(d.share)}</button>${NET.mode==='qr'&&NET.role==='host'?`<button class="btn ghost shm" data-a="qadd">${esc(d.qrAdd)}</button>`:NET.mode==='qr'&&NET.role==='client'&&NET.status==='ok'?`<button class="btn ghost shm" data-a="qbroker">${esc(d.qrBroker)}</button>`:''}<p class="diag" style="text-align:center;font-size:11px;color:var(--mut);margin:12px 0 0">${esc(hxDiag())}</p></div></div>`}
 
 function render(){
  document.documentElement.lang=cfg.lang;
@@ -1256,11 +1341,13 @@ function wakeSync(){const want=!['setup','join'].includes(S.phase)&&document.vis
   else if(!want&&WL){WL.release().catch(()=>{});WL=null}}catch(e){WLp=false}}
 document.addEventListener('visibilitychange',()=>{wakeSync();
  // Handy wieder entsperrt und Verbindung weg: gleich neu verbinden
- if(document.visibilityState==='visible'&&NET.role==='client'&&NET.status==='lost')clientJoin()});
+ if(document.visibilityState==='visible'&&NET.role==='client'&&NET.status==='lost'&&NET.mode!=='qr')clientJoin()});
 /* ===== Eingaben ===== */
 app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;initAudio();const a=el.dataset.a;
  // Mehrgeräte-Steuerung
  if(a==='mhost'){hostOpen();return}
+ if(a==='qadd'){if(S.modal&&S.modal.t==='menu'){S.modal=null;resumeGame()}render();qrHostAdd();return}
+ if(a==='qbroker'){if(S.modal&&S.modal.t==='menu'){S.modal=null;resumeGame()}render();qrBroker();return}
  if(a==='mjoin'){NET.err='';S={phase:'join',cfg};render();return}
  if(a==='mleave'){if(NET.role==='host')hostEnd();else netLeave();render();scrollTo(0,0);return}
  if(a==='binc'){if(seatCount()<8)NET.bots++;render();return}
